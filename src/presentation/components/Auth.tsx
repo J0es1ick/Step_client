@@ -37,17 +37,17 @@ export function AuthForm() {
   if (shop.preview)
     return (
       <div className="auth-form">
-        <span className="auth-symbol">✳</span>
-        <span className="eyebrow">STEP / PLAYGROUND</span>
-        <h2>Попробуй любой образ</h2>
+        <span className="auth-wordmark">STEP.</span>
+        <span className="eyebrow">ДЕМОНСТРАЦИОННЫЙ ДОСТУП</span>
+        <h2>Выберите профиль</h2>
         <DemoAccess />
       </div>
     );
   return (
     <div className="auth-form">
-      <span className="auth-symbol">✳</span>
-      <span className="eyebrow">ТВОЙ МАЛЕНЬКИЙ МИР STEP</span>
-      <h2>{register ? "Давай знакомиться" : "Рады тебя видеть"}</h2>
+      <span className="auth-wordmark">STEP.</span>
+      <span className="eyebrow">ЛИЧНЫЙ КАБИНЕТ</span>
+      <h2>{register ? "Создать аккаунт" : "Войти в аккаунт"}</h2>
       <p>
         {register
           ? "Сохраняй любимое и следи за заказами в одном месте."

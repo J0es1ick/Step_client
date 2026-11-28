@@ -109,8 +109,7 @@ export function CartDrawer() {
       <div className="drawer-heading">
         <span className="eyebrow">ПОЧТИ ТВОЁ</span>
         <h2>
-          Твоя корзина{" "}
-          <span>{cart.reduce((sum, l) => sum + l.quantity, 0)}</span>
+          Корзина <span>{cart.reduce((sum, l) => sum + l.quantity, 0)}</span>
         </h2>
       </div>
       {cart.length ? (
@@ -230,7 +229,7 @@ export default function Cart() {
           <div className="success-icon">
             <Icon name="check" size={40} />
           </div>
-          <span className="eyebrow">ЕЩЁ ОДИН ХОРОШИЙ ШАГ</span>
+          <span className="eyebrow">ЗАКАЗ ПРИНЯТ</span>
           <h1>{shop.preview ? "Демо-заказ готов!" : "Заказ оформлен!"}</h1>
           <p>
             {shop.preview
@@ -274,15 +273,15 @@ export default function Cart() {
       <Breadcrumbs items={[{ label: "Корзина" }]} />
       <div className="page-heading">
         <div>
-          <span className="eyebrow">ВЫБОР, КОТОРЫЙ РАДУЕТ</span>
-          <h1>Твоя корзина</h1>
+          <span className="eyebrow">SHOPPING BAG</span>
+          <h1>Корзина</h1>
         </div>
         <Link to="/catalog" className="text-link">
           Продолжить покупки <Icon name="arrow" size={18} />
         </Link>
       </div>
       {!cart.length ? (
-        <Empty title="Первый шаг — выбрать любимое">
+        <Empty title="Корзина пуста">
           Добавляй вещи в корзину. Мы сохраним их, пока ты определяешься.
         </Empty>
       ) : (

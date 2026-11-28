@@ -5,7 +5,9 @@
 @import "./product.css";
 @import "./demo.css";
 @import "./studio-shell.css";
-@import "./studio-home.css";
 @import "./studio-commerce.css";
 @import "./studio-responsive.css";
+@import "./studio-home.css";
+@import "./studio-cards.css";
+@import "./studio-layout.css";
 @import "./motion.css";

@@ -36,30 +36,56 @@ export default function Catalog() {
   const title = params.has("q")
     ? `Поиск: «${params.get("q")}»`
     : params.has("sale")
-      ? "Хорошие вещи. Приятные цены."
+      ? "Специальные цены"
       : params.has("new")
-        ? "Новое в твоём ритме"
+        ? "Новые модели"
         : params.has("collection")
-          ? "Для твоих выходных"
+          ? "Коллекция выходного дня"
           : categories[params.get("category") as Category] ||
             (params.get("gender") === "women"
               ? "Женщинам"
               : params.get("gender") === "men"
                 ? "Мужчинам"
-                : "Найди своё");
+                : "Каталог");
   const activeFilters = Array.from(params.keys()).filter((k) => k !== "sort");
   return (
     <div className="container page-content catalog-page">
       <Breadcrumbs items={[{ label: "Каталог" }]} />
       <div className="page-heading">
         <div>
-          <span className="eyebrow">МАЛЕНЬКИЙ ШАГ К ЛЮБИМОМУ ОБРАЗУ</span>
+          <span className="eyebrow">COLLECTION / SHOP</span>
           <h1>{title}</h1>
-          <p>Вещи, которые легко становятся любимыми.</p>
         </div>
-        <span className="catalog-count">
-          <strong>{loading ? "…" : filtered.length}</strong> товаров
-        </span>
+        <div className="catalog-heading-tools">
+          <form
+            className="catalog-search"
+            key={params.get("q") || ""}
+            onSubmit={(event) => {
+              event.preventDefault();
+              update(
+                "q",
+                String(
+                  new FormData(event.currentTarget).get("query") || "",
+                ).trim(),
+              );
+            }}
+          >
+            <Icon name="search" size={18} />
+            <input
+              name="query"
+              defaultValue={params.get("q") || ""}
+              placeholder="Модель, бренд или цвет"
+              aria-label="Поиск товаров"
+            />
+            <button aria-label="Найти товары">
+              <Icon name="arrow" size={18} />
+            </button>
+          </form>
+          <span className="catalog-count">
+            Моделей в подборке:{" "}
+            <strong>{loading ? "…" : filtered.length}</strong>
+          </span>
+        </div>
       </div>
       <div className="catalog-toolbar">
         <button
@@ -193,11 +219,6 @@ export default function Catalog() {
               Сбросить фильтры <Icon name="close" size={15} />
             </button>
           )}
-          <div className="filter-help">
-            <Icon name="spark" />
-            <strong>Твоя пара найдётся.</strong>
-            <p>Попробуй новый цвет или привычный силуэт.</p>
-          </div>
         </aside>
         <div className="catalog-results">
           {params.get("q") && (
@@ -243,10 +264,8 @@ export function Favorites() {
       <Breadcrumbs items={[{ label: "Избранное" }]} />
       <div className="page-heading">
         <div>
-          <span className="eyebrow">СОХРАНИ ТО, ЧТО ОТКЛИКАЕТСЯ</span>
-          <h1>
-            Твой вишлист<span className="heading-spark">♡</span>
-          </h1>
+          <span className="eyebrow">SAVED ITEMS</span>
+          <h1>Избранное</h1>
           <p>Любимые вещи — всегда под рукой.</p>
         </div>
         <span className="catalog-count">

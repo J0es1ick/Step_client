@@ -86,11 +86,8 @@ export default function Account() {
       <div className="account-welcome">
         <div className="avatar">{user.name.slice(0, 1).toUpperCase()}</div>
         <div>
-          <span className="eyebrow">ТВОЁ ПРОСТРАНСТВО STEP</span>
-          <h1>
-            Привет, {user.name.split(" ")[0]}
-            <span className="heading-spark">✳</span>
-          </h1>
+          <span className="eyebrow">ЛИЧНЫЙ КАБИНЕТ</span>
+          <h1>Привет, {user.name.split(" ")[0]}</h1>
           <p>Всё любимое и все заказы — здесь.</p>
         </div>
       </div>

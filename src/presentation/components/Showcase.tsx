@@ -12,11 +12,11 @@ import Icon from "./Icon";
 import { OrbitArtwork } from "./ProductArtwork";
 
 type Selection = "accessories" | "clothing" | "sneakers" | "shoes";
-const categoryOptions: { id: Selection; label: string; subtitle: string }[] = [
-  { id: "accessories", label: "АКСЕССУАРЫ", subtitle: "Всё решают детали." },
-  { id: "clothing", label: "ОДЕЖДА", subtitle: "Твой образ. Твоя свобода." },
-  { id: "sneakers", label: "КРОССОВКИ", subtitle: "Для движения без границ." },
-  { id: "shoes", label: "ОБУВЬ", subtitle: "Форма. Движение. Ты." },
+const categoryOptions: { id: Selection; label: string }[] = [
+  { id: "shoes", label: "ОБУВЬ" },
+  { id: "sneakers", label: "КРОССОВКИ" },
+  { id: "clothing", label: "ОДЕЖДА" },
+  { id: "accessories", label: "АКСЕССУАРЫ" },
 ];
 
 function ProductCaption({
@@ -47,7 +47,8 @@ function ProductCaption({
             <span>{previous.brand}</span>
             <div className="orbit-name">{previous.name}</div>
             <p>
-              {previous.color} <span>/</span> {money(previous.price)}
+              <span className="orbit-color">{previous.color}</span>
+              <strong>{money(previous.price)}</strong>
             </p>
           </div>
         )}
@@ -55,12 +56,17 @@ function ProductCaption({
           <span>{product.brand}</span>
           <h1 className="orbit-name">{product.name}</h1>
           <p>
-            {product.color} <span>/</span> {money(product.price)}
+            <span className="orbit-color">{product.color}</span>
+            <strong>{money(product.price)}</strong>
           </p>
         </div>
       </div>
-      <Link className="showcase-cta" to={`/product/${product.id}`}>
-        Смотреть модель <Icon name="arrow" size={15} />
+      <Link
+        className="showcase-cta"
+        aria-label="Смотреть модель"
+        to={`/product/${product.id}`}
+      >
+        <span>К модели</span> <Icon name="arrow" size={18} />
       </Link>
     </div>
   );
@@ -231,6 +237,7 @@ export function OrbitCollection({
               <button
                 type="button"
                 className={`orbit-item ${index === active ? "is-active" : ""}`}
+                data-category={item.category}
                 tabIndex={index === active ? 0 : -1}
                 aria-label={
                   index === active
@@ -309,7 +316,7 @@ export function OrbitCollection({
           />
         ))}
       </div>
-      <span className="orbit-help">Потяни, чтобы посмотреть коллекцию</span>
+      <span className="orbit-help">Потяни для вращения</span>
       <a
         className="orbit-browse"
         href="#collection"
@@ -347,14 +354,25 @@ export default function Showcase() {
     .slice(0, 8);
   return (
     <section
-      className={`showcase orbit-showcase ${!motion || reduced ? "motion-paused" : ""}`}
+      className={`showroom ${!motion || reduced ? "motion-paused" : ""}`}
       aria-label="Интерактивная коллекция STEP"
     >
-      <div className="container showcase-inner">
-        <nav className="showcase-categories" aria-label="Выбрать категорию">
-          <span className="showcase-caption">
-            <span className="edition-mark" /> НОВАЯ КОЛЛЕКЦИЯ
-          </span>
+      <div className="container showroom-grid">
+        <div className="showroom-heading">
+          <div>
+            <span className="eyebrow">STEP / COLLECTION</span>
+            <h2>Новая коллекция</h2>
+          </div>
+          <button
+            className="motion-toggle"
+            aria-label={motion ? "Остановить анимацию" : "Включить анимацию"}
+            aria-pressed={!motion}
+            onClick={() => setMotion(!motion)}
+          >
+            <Icon name={motion ? "pause" : "play"} size={15} />
+          </button>
+        </div>
+        <nav className="showroom-switch" aria-label="Выбрать категорию">
           {categoryOptions.map((option) => (
             <button
               key={option.id}
@@ -365,43 +383,27 @@ export default function Showcase() {
               {option.label}
             </button>
           ))}
-          <span className="category-subtitle" key={category}>
-            {categoryOptions.find((option) => option.id === category)?.subtitle}
-          </span>
         </nav>
-        <div className="showcase-tools">
-          <span>FORM / FUNCTION / FEELING</span>
-          <button
-            className="motion-toggle"
-            aria-label={motion ? "Остановить анимацию" : "Включить анимацию"}
-            aria-pressed={!motion}
-            onClick={() => setMotion(!motion)}
-          >
-            <Icon name={motion ? "pause" : "play"} size={15} />
-          </button>
-        </div>
-        <div className="showcase-intro">
-          <span className="hero-outline" aria-hidden="true">
+        <div className="showroom-editorial">
+          <span className="editorial-index">01 / FOOTWEAR & ESSENTIALS</span>
+          <span className="editorial-watermark" aria-hidden="true">
             STEP
           </span>
-          <span className="eyebrow">DESIGNED FOR YOUR EVERYDAY</span>
-          <div className="hero-title">
-            Движение.
-            <br />В твоём
+          <h2>
+            Создано
             <br />
-            <em>стиле.</em>
-          </div>
+            для
+            <br />
+            <em>движения.</em>
+          </h2>
           <p>
-            Выразительные силуэты. Лёгкость в каждой детали. Твоя новая точка
-            отсчёта.
+            Чистые линии. Выразительная форма.
+            <br />
+            Обувь и одежда на каждый день.
           </p>
-          <Link className="button hero-catalog" to="/catalog">
-            Открыть коллекцию <Icon name="diagonal" size={20} />
+          <Link className="button" to="/catalog">
+            Весь каталог <Icon name="diagonal" size={19} />
           </Link>
-          <div className="hero-signature">
-            <span>01 — THE EVERYDAY EDIT</span>
-            <span>STEP STUDIO ®</span>
-          </div>
         </div>
         {loading ? (
           <div className="orbit-state" role="status">

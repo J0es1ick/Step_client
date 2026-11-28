@@ -11,6 +11,20 @@ export default function ProductCard({ product }: { product: Product }) {
   const favorite = favorites.includes(product.id);
   return (
     <article className="product-card">
+      <div className="card-heading">
+        <Link className="card-title" to={`/product/${product.id}`}>
+          <h3>{product.name}</h3>
+          <span>{product.brand}</span>
+        </Link>
+        <button
+          className={`favorite-button ${favorite ? "is-favorite" : ""}`}
+          aria-label={`${favorite ? "Убрать из" : "Добавить в"} избранное: ${product.name}`}
+          aria-pressed={favorite}
+          onClick={() => toggleFavorite(product.id)}
+        >
+          <Icon name="heart" size={20} />
+        </button>
+      </div>
       <div className={`product-photo photo-${product.category}`}>
         <Link
           to={`/product/${product.id}`}
@@ -26,42 +40,23 @@ export default function ProductCard({ product }: { product: Product }) {
           </span>
         )}
         <button
-          className={`favorite-button ${favorite ? "is-favorite" : ""}`}
-          aria-label={`${favorite ? "Убрать из" : "Добавить в"} избранное: ${product.name}`}
-          aria-pressed={favorite}
-          onClick={() => toggleFavorite(product.id)}
+          className="quick-button"
+          aria-label={`Быстрый просмотр: ${product.name}`}
+          onClick={() => setQuickView(product)}
         >
-          <Icon name="heart" size={20} />
-        </button>
-        <button className="quick-button" onClick={() => setQuickView(product)}>
-          <Icon name="plus" size={20} />
-          Быстрый просмотр
+          <Icon name="plus" size={19} />
         </button>
       </div>
-      <div className="product-card-meta">
-        <span>{product.brand}</span>
+      <div className="card-bottom">
+        <div className="card-price">
+          <strong>{money(product.price)}</strong>
+          {product.oldPrice && <del>{money(product.oldPrice)}</del>}
+        </div>
         <span
-          className="color-dot"
-          style={{ background: product.colorHex }}
+          className="card-color"
           title={product.color}
+          style={{ background: product.colorHex }}
         />
-      </div>
-      <Link className="product-name" to={`/product/${product.id}`}>
-        {product.name}
-      </Link>
-      <p className="product-type">
-        {product.category === "clothing"
-          ? "Одежда"
-          : product.category === "accessories"
-            ? "Аксессуары"
-            : product.category === "shoes"
-              ? "Обувь"
-              : "Кроссовки"}{" "}
-        · {product.color.split("/")[0]}
-      </p>
-      <div className="product-price">
-        <strong>{money(product.price)}</strong>
-        {product.oldPrice && <del>{money(product.oldPrice)}</del>}
       </div>
     </article>
   );

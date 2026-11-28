@@ -31,7 +31,7 @@ function ShopRoutes() {
   }, [location.pathname]);
   useEffect(() => {
     const titles: Record<string, string> = {
-      "/": "В твоём ритме",
+      "/": "Коллекция",
       "/catalog": "Каталог",
       "/cart": "Корзина",
       "/account": "Личный кабинет",

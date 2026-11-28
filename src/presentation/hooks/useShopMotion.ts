@@ -5,21 +5,21 @@ import { useReducedMotion } from "./useOrbitSpring";
 const revealSelector = [
   ".section-heading",
   ".page-heading",
-  ".mood-category",
-  ".style-story",
-  ".collection-toolbar",
+  ".selection-heading",
+  ".collection-story",
   ".product-card",
-  ".service-row > div",
+  ".shopping-guide",
   ".product-gallery",
   ".product-info",
   ".account-welcome",
   ".account-panel",
   ".admin-stats > div",
   ".info-body",
-  ".footer-manifesto",
+  ".footer-directory",
+  ".footer-signature",
 ].join(",");
 const ambientSelector = "[data-ambient]";
-const scopeSelector = "#main, .site-footer";
+const scopeSelector = "#main, .shop-footer";
 
 export function useShopMotion() {
   const reduced = useReducedMotion();
@@ -62,7 +62,7 @@ export function useShopMotion() {
         if (target.matches(revealSelector) && !target.dataset.motion) {
           // A short stagger within a row; never accumulate delays down the page.
           const staggered = target.matches(
-            ".product-card, .mood-category, .service-row > div, .admin-stats > div",
+            ".product-card, .collection-story, .admin-stats > div",
           );
           const index =
             staggered && target.parentElement

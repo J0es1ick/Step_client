@@ -188,7 +188,7 @@ export default function ProductGallery({ product }: { product: Product }) {
           ))}
         </button>
         <div className="gallery-topline">
-          <span className="gallery-edition">STEP STUDIO / EVERYDAY EDIT</span>
+          <span className="gallery-edition">PRODUCT / DETAIL</span>
           {product.badge && (
             <span className="gallery-badge">{product.badge}</span>
           )}
@@ -252,8 +252,9 @@ export default function ProductGallery({ product }: { product: Product }) {
           </div>
         )}
         <span className="gallery-footnote">
-          В ТВОЁМ РИТМЕ.
-          <br />В КАЖДОЙ ДЕТАЛИ.
+          ФОРМА И ФАКТУРА.
+          <br />
+          РАССМОТРИ БЛИЖЕ.
         </span>
       </div>
     </div>

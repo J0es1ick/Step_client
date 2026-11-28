@@ -2,6 +2,7 @@ import React, { FormEvent, useEffect, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useStore } from "../state/StoreProvider";
 import Icon from "./Icon";
+import { useReducedMotion } from "../hooks/useOrbitSpring";
 
 export function Header() {
   const { user, favorites, cart, setCartOpen, setAuthOpen } = useStore();
@@ -132,65 +133,54 @@ export function Header() {
   );
 }
 export function Footer() {
+  const reduced = useReducedMotion();
   return (
-    <footer className="site-footer">
+    <footer className="shop-footer">
       <div className="container">
-        <div className="footer-manifesto">
-          <div>
-            <span className="eyebrow">MAKE YOUR NEXT MOVE</span>
-            <h2>
-              Твой ритм.
-              <br />
-              <em>Твои правила.</em>
-            </h2>
-          </div>
-          <Link to="/catalog" className="footer-cta">
-            В коллекцию <Icon name="diagonal" size={22} />
+        <div className="footer-directory">
+          <span className="eyebrow">EXPLORE STEP</span>
+          <nav aria-label="Навигация в футере">
+            {[
+              ["/catalog", "Каталог"],
+              ["/info/delivery", "Доставка и оплата"],
+              ["/info/returns", "Возврат"],
+              ["/info/sizes", "Размеры"],
+              ["/info/about", "О магазине"],
+            ].map(([to, label]) => (
+              <Link key={to} to={to}>
+                {label}
+                <Icon name="diagonal" size={18} />
+              </Link>
+            ))}
+          </nav>
+        </div>
+        <div className="footer-signature">
+          <Link className="footer-wordmark" to="/" aria-label="STEP — главная">
+            STEP<span>.</span>
           </Link>
-        </div>
-        <div className="footer-main">
-          <div className="footer-brand">
-            <Link to="/" className="logo">
-              STEP
-            </Link>
-            <p>
-              Обувь, одежда и немного вдохновения.
-              <br />
-              Для жизни в твоём ритме.
-            </p>
-            <span className="footer-note">
-              Маленький шаг к любимому образу.
+          <div>
+            <span>
+              FOOTWEAR
+              <br />& EVERYDAY ESSENTIALS
             </span>
-          </div>
-          <div>
-            <h3>Найти своё</h3>
-            <Link to="/catalog?gender=women">Женщинам</Link>
-            <Link to="/catalog?gender=men">Мужчинам</Link>
-            <Link to="/catalog?new=1">Новинки</Link>
-            <Link to="/catalog?sale=1">Специальные цены</Link>
-          </div>
-          <div>
-            <h3>Мы рядом</h3>
-            <Link to="/info/delivery">Доставка и оплата</Link>
-            <Link to="/info/returns">Возврат и обмен</Link>
-            <Link to="/info/sizes">Как выбрать размер</Link>
-            <Link to="/info/about">О STEP</Link>
-          </div>
-          <div className="footer-callout">
-            <Icon name="spark" size={32} />
-            <h3>
-              Хороший день
-              <br />
-              начинается с удобной пары.
-            </h3>
-            <Link to="/catalog">
-              Найдём твою <Icon name="arrow" size={18} />
-            </Link>
+            <button
+              className="footer-top"
+              aria-label="В начало страницы"
+              onClick={() => {
+                document.getElementById("main")?.focus({ preventScroll: true });
+                window.scrollTo({
+                  top: 0,
+                  behavior: reduced ? "auto" : "smooth",
+                });
+              }}
+            >
+              <Icon name="arrow" size={24} />
+            </button>
           </div>
         </div>
-        <div className="footer-bottom">
+        <div className="footer-legal">
           <span>© {new Date().getFullYear()} STEP</span>
-          <span>С заботой о каждом шаге</span>
+          <span>Концепт-магазин обуви и одежды</span>
           <Link to="/info/privacy">Конфиденциальность</Link>
         </div>
       </div>

@@ -94,7 +94,7 @@
   color: #495849;
 }
 .gallery-badge {
-  background: var(--lilac);
+  background: var(--accent-soft);
   color: #4a3d60;
   padding: 8px 11px;
   font-size: 9px;
@@ -151,7 +151,7 @@
   transform: rotate(180deg);
 }
 .gallery-arrows button:hover {
-  background: var(--lilac);
+  background: var(--accent-soft);
   transform: scale(1.06);
 }
 .gallery-rail {
@@ -288,7 +288,7 @@
   border-color: var(--accent);
   color: white;
   transform: translateY(-2px);
-  box-shadow: 0 4px 0 var(--lilac);
+  box-shadow: 0 4px 0 var(--accent-soft);
 }
 .size-selector button:disabled {
   opacity: 0.4;
@@ -342,8 +342,8 @@
 }
 .add-row .button-added,
 .add-row .button-added:hover {
-  background: var(--lilac);
-  border-color: var(--lilac);
+  background: var(--accent-soft);
+  border-color: var(--accent-soft);
   color: #433153;
 }
 .add-row .button-added::after {
@@ -390,7 +390,7 @@
   animation: receipt-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .receipt-check {
-  background: var(--lilac);
+  background: var(--accent-soft);
   width: 29px;
   height: 29px;
   display: grid;

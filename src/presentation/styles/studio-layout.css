@@ -1,0 +1,312 @@
+/* A navigation index and a typographic signature replace the promotional footer. */
+.shop-footer {
+  background: #ededf0;
+  color: var(--ink);
+  padding-top: 40px;
+  border-top: 1px solid #e5e5e9;
+}
+.footer-directory > .eyebrow {
+  display: block;
+  margin-bottom: 18px;
+}
+.footer-directory nav {
+  display: grid;
+  grid-template-columns: 0.8fr 1.3fr 0.8fr 0.8fr 1fr;
+  border-block: 1px solid #d9d9de;
+}
+.footer-directory a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 22px 18px;
+  font-size: 13px;
+}
+.footer-directory a + a {
+  border-left: 1px solid #d9d9de;
+}
+.footer-directory a:hover {
+  background: white;
+}
+.footer-directory a svg {
+  width: 16px;
+  color: #8b8c94;
+  transition: translate 0.4s;
+}
+.footer-directory a:hover svg {
+  translate: 2px -2px;
+  color: var(--accent);
+}
+.footer-signature {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 25px;
+  padding-block: 40px 34px;
+}
+.footer-wordmark {
+  font-size: clamp(110px, 17vw, 245px);
+  letter-spacing: -0.085em;
+  font-weight: 800;
+  font-style: italic;
+  line-height: 0.8;
+}
+.footer-wordmark span {
+  color: var(--accent);
+}
+.footer-signature > div {
+  display: flex;
+  align-items: flex-end;
+  gap: 40px;
+}
+.footer-signature > div > span {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  line-height: 1.7;
+  color: #8a8b93;
+}
+.footer-top {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: white;
+  display: grid;
+  place-items: center;
+}
+.footer-top svg {
+  rotate: -90deg;
+}
+.footer-top:hover {
+  background: var(--accent);
+  translate: 0 -4px;
+}
+.footer-legal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border-top: 1px solid #d9d9de;
+  padding-block: 22px;
+  font-size: 9px;
+  color: #898a92;
+}
+.footer-legal a:hover {
+  color: var(--ink);
+}
+.auth-wordmark {
+  display: block;
+  font-size: 24px;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.07em;
+  margin-bottom: 22px;
+}
+:root {
+  --mobile-header-height: 56px;
+  --demo-strip-height: 0px;
+  --dock-clearance: max(88px, calc(76px + env(safe-area-inset-bottom)));
+}
+body:has(.demo-banner) {
+  --demo-strip-height: 30px;
+}
+.demo-banner strong {
+  white-space: nowrap;
+}
+.catalog-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 50px;
+  padding: 6px 8px 6px 18px;
+  width: min(380px, 100%);
+}
+.catalog-search input {
+  border: 0;
+  background: transparent;
+  min-width: 0;
+  width: 100%;
+  outline: 0;
+  font-size: 12px;
+}
+.catalog-search:focus-within {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px #24252807;
+}
+.catalog-search button {
+  border-radius: 50%;
+  background: var(--ink);
+  color: white;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+.catalog-heading-tools {
+  display: grid;
+  justify-items: end;
+  gap: 15px;
+  min-width: min(380px, 45%);
+}
+.catalog-heading-tools .catalog-count {
+  padding: 0;
+  background: none;
+}
+.product-title-block {
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+.product-title-block .eyebrow {
+  color: #92939a;
+  font-size: 9px;
+}
+.product-title-block .detail-price {
+  margin-bottom: 0;
+}
+.size-guide {
+  max-width: 100%;
+  overflow-x: auto;
+}
+@media (max-width: 760px) {
+  .header-main {
+    height: var(--mobile-header-height);
+  }
+  .demo-banner {
+    height: var(--demo-strip-height);
+    padding: 0 16px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    font-size: 8px;
+    overflow: hidden;
+  }
+  .demo-banner > span {
+    font-size: 8px;
+  }
+  .demo-banner strong {
+    display: inline;
+    margin: 0;
+    font-size: 8px;
+    letter-spacing: 0.12em;
+  }
+  .demo-banner strong::after {
+    content: none;
+  }
+  .demo-description {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .demo-banner > div {
+    gap: 5px;
+  }
+  .demo-banner button {
+    padding: 4px 8px;
+    font-size: 8px;
+  }
+  .mobile-dock {
+    height: 61px;
+    padding: 6px;
+    border-radius: 23px;
+  }
+  .mobile-dock > a,
+  .mobile-dock > button {
+    border-radius: 18px;
+  }
+  .mobile-dock span {
+    font-size: 7px;
+  }
+  .catalog-page .page-heading {
+    display: block;
+    margin-block: 24px;
+  }
+  .catalog-heading-tools {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .catalog-heading-tools .catalog-count {
+    font-size: 10px;
+  }
+  .catalog-search {
+    width: 100%;
+  }
+  .catalog-toolbar {
+    gap: 12px;
+  }
+  .catalog-chips {
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+  }
+  .shop-footer {
+    padding-top: 28px;
+    padding-bottom: var(--dock-clearance);
+  }
+  .footer-directory > .eyebrow {
+    font-size: 8px;
+    margin-bottom: 15px;
+  }
+  .footer-directory nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footer-directory a {
+    padding: 17px 0;
+    font-size: 11px;
+    border-bottom: 1px solid #d9d9de;
+  }
+  .footer-directory a + a {
+    border-left: 0;
+  }
+  .footer-directory a:nth-child(odd) {
+    padding-right: 18px;
+  }
+  .footer-directory a:nth-child(even) {
+    padding-left: 18px;
+    border-left: 1px solid #d9d9de;
+  }
+  .footer-directory a:last-child {
+    grid-column: 1/-1;
+    padding-right: 0;
+    border-bottom: 0;
+  }
+  .footer-signature {
+    padding-block: 30px 25px;
+    align-items: center;
+    gap: 15px;
+  }
+  .footer-wordmark {
+    font-size: clamp(85px, 25vw, 130px);
+  }
+  .footer-signature > div > span {
+    display: none;
+  }
+  .footer-top {
+    width: 44px;
+    height: 44px;
+  }
+  .footer-top svg {
+    width: 20px;
+  }
+  .footer-legal {
+    font-size: 8px;
+    gap: 10px;
+    padding-block: 16px 0;
+  }
+  .footer-legal > span:nth-child(2) {
+    display: none;
+  }
+  .product-title-block {
+    margin-bottom: 18px;
+  }
+}

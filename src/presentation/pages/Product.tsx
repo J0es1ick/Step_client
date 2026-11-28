@@ -49,13 +49,15 @@ export function ProductDetails({
     <div className={`product-detail ${quick ? "quick-detail" : ""}`}>
       <ProductGallery product={product} />
       <div className="product-info">
-        <span className="eyebrow">
-          {product.brand} · {categories[product.category]}
-        </span>
-        <h1>{product.name}</h1>
-        <div className="detail-price">
-          <strong>{money(product.price)}</strong>
-          {product.oldPrice && <del>{money(product.oldPrice)}</del>}
+        <div className="product-title-block">
+          <span className="eyebrow">
+            {product.brand} · {categories[product.category]}
+          </span>
+          <h1>{product.name}</h1>
+          <div className="detail-price">
+            <strong>{money(product.price)}</strong>
+            {product.oldPrice && <del>{money(product.oldPrice)}</del>}
+          </div>
         </div>
         <p className="detail-description">{product.description}</p>
         <div className="color-choice">
@@ -325,8 +327,8 @@ export default function ProductPage() {
           <section className="section">
             <div className="section-heading">
               <div>
-                <span className="eyebrow">ХОРОШАЯ КОМПАНИЯ</span>
-                <h2>Вместе — ещё лучше</h2>
+                <span className="eyebrow">RECOMMENDED</span>
+                <h2>Другие модели</h2>
               </div>
               <Link className="text-link" to="/catalog">
                 В каталог <Icon name="arrow" size={18} />

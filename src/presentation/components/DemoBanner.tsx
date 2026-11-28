@@ -47,8 +47,11 @@ export default function DemoBanner() {
   return (
     <aside className="demo-banner" aria-label="Демонстрационный режим">
       <span>
-        <strong>STEP / PLAYGROUND</strong> Пет-проект для души. Заказы учебные,
-        изменения только в этом браузере.
+        <strong>DEMO</strong>
+        <span className="demo-description">
+          {" "}
+          Учебный магазин. Заказы и изменения сохраняются только в браузере.
+        </span>
       </span>
       <div>
         <button onClick={() => setAuthOpen(true)}>
