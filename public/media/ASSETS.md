@@ -6,9 +6,7 @@
 
 Демонстрационные фотографии остальных вещей и образа загружаются с Unsplash. Ссылки перечислены в `src/infrastructure/seed/catalog.ts` сервера и `src/infrastructure/demo/catalog.ts` клиента. Названия и характеристики демонстрационных товаров условные; перед продажами нужны собственные фотографии и точные данные. Если изображение товара не загрузится, показывается `product-placeholder.svg`.
 
-## Редизайн по референсу
-
-Композиция вдохновлена публичным превью [Pinterest](https://ru.pinterest.com/pin/11047961583229647/): светлый фон, контурная типографика категорий, парящая обувь, размытые боковые силуэты. Изображение референса в сайт не встроено.
+## Прозрачная иллюстрация обуви
 
 `step-floating.png` — прозрачный cutout, созданный встроенным Imagegen в режиме редактирования `step-hero.png`, `transparent_background: true`. Исходное изображение сохранено без изменений. Это художественная иллюстрация демонстрационного товара.
 
@@ -27,25 +25,3 @@
 Промпт: «Create one new product gallery photograph of the EXACT SAME unbranded cream and sage green retro running sneaker in the reference. Preserve its materials, construction and color blocking: pale sage suede overlays, off-white knit mesh, dark forest green geometric side panels, off-white foam midsole and sage rubber outsole, cream laces. A single shoe seen from above at a gentle diagonal, toe pointing toward bottom-left, heel toward upper-right, full shoe visible with comfortable margins, on a clean warm ivory studio background. Soft directional natural light, subtle realistic contact shadow. Premium minimalist editorial ecommerce flat lay, high detail in suede, mesh and stitching. Portrait 4:5 composition. No text, no logos, no decorative objects, no frame. This is another view for an existing fictional demo product; product identity must match reference.»
 
 Галерея исходного демотовара `sage-runner` объединяет `step-floating.png`, `step-hero.png` и `step-top-view.png`. Функция `productPhotos` использует этот набор только для неизменённого демотовара с единственным исходным изображением. Загруженные администратором фотографии и многостраничные галереи имеют приоритет.
-
-## Иллюстрированный стиль по референсам пользователя — 2026-10-10
-
-`step-your-move.png` — оригинальная рисованная надпись «ТВОЙ ХОД», созданная Imagegen на прозрачном фоне для главной страницы. Две строки объёмных округлых кириллических букв, фиолетовая и зелёная заливки, чёрный контур и белая обводка стикера. Исходник сохранён без изменений: `exec-efc712b9-2d3d-4dbf-893b-da7a9e4a050c.png`.
-
-Прежний персонаж-кроссовок заменён граффити «БЕЗ РАМОК» 2026-10-12 и исключён из публичных файлов. При рефакторинге рабочая копия сохранена локально в `artifacts/retired-client/step-mascot.png` (не входит в Git). Исходник Imagegen: `exec-72d8e299-3601-4b19-8fd6-8454c6762991.png`.
-
-Изображения сгенерированы по описанию. Скриншоты референсов, их логотипы и чужие персонажи в сайт не включены. Используемые рабочие копии находятся рядом с этим файлом.
-
-## Граффити вместо персонажа — 2026-10-12
-
-`step-graffiti.png` — прозрачная рисованная надпись «БЕЗ РАМОК» для блока «Больше тебя». Создана встроенным Imagegen (новая генерация, `transparent_background: true`). Чёрные штрихи сухой кисти, молочный контур, зелёные и фиолетовые детали. Сохранена в `public/media/step-graffiti.png`; исходник генератора — `exec-c2edcb44-dc12-4f0b-b064-5a895664e201.png`. Реакция на наведение выполнена в CSS и отключается при уменьшении движения.
-
-Промпт:
-
-```text
-Use case: logo-brand. Asset type: transparent cutout hand-painted typographic graffiti for an independent streetwear store, replacing a cartoon sneaker mascot.
-Create a confident, authentic hand-lettered graffiti composition with the exact Russian Cyrillic words "БЕЗ РАМОК", on two stacked lines: "БЕЗ" above "РАМОК". Spell precisely Б Е З / Р А М О К, every letter clear. This means "without boundaries".
-Style: expressive broad chisel marker and dry brush strokes, slightly irregular baselines, bespoke angular lettering by a real street artist, raw but highly legible, mature skate zine/screenprint aesthetic. Not a typeset font. Strong composition, text occupies almost all the graphic, five percent clear margin. Compact roughly square composition suitable for a website panel.
-Palette strictly near-black #1b1d19 thick letter shapes, warm ivory #fffdf6 thin hand-painted outline to separate from lavender website background, small acid-sage green #a9d875 fill accents or underlines, very limited muted purple #7550ae offset ink. Flat spot ink. Sparse dry-brush texture within strokes and one fast sweeping underline with an arrow tip; perhaps two small energetic ink marks. Authentic print grain, no messy background splatter.
-Actual transparent background, no paper rectangle, no wall, no mockup. No characters, mascots, shoes, faces, hands, eyes. No glossy balloon letters, no 3D bevel, no gradients, no digital glow, no soft shadows, no random extra text or logos. Purposeful handmade imperfection, not clutter. Only exact text "БЕЗ РАМОК".
-```

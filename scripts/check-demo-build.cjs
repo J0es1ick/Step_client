@@ -22,10 +22,11 @@ for (const url of scripts) {
     throw new Error("Live HTTP adapter leaked into the demo bundle");
 }
 for (const file of [
-  "step-graffiti.png",
-  "step-your-move.png",
+  "step-hero.png",
+  "step-top-view.png",
   "step-floating.png",
   "step-orbit-collection.png",
+  "product-placeholder.svg",
 ])
   if (!fs.existsSync("dist/media/" + file)) throw new Error("Missing " + file);
 console.log("Standalone demo assets and base path verified.");
