@@ -1,5 +1,6 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { useReducedMotion } from "../hooks/useOrbitSpring";
 import Icon from "./Icon";
 export default function Modal({
   children,
@@ -15,12 +16,22 @@ export default function Modal({
   wide?: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const [closing, setClosing] = useState(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout>>();
+  const reduced = useReducedMotion();
+  const close = () => {
+    if (closing) return;
+    if (reduced) return onClose();
+    setClosing(true);
+    closeTimer.current = setTimeout(onClose, 220);
+  };
   useEffect(() => {
     const previous = document.activeElement as HTMLElement;
     ref.current?.showModal();
     const old = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
+      clearTimeout(closeTimer.current);
       document.body.style.overflow = old;
       previous?.focus();
     };
@@ -29,10 +40,10 @@ export default function Modal({
     <dialog
       ref={ref}
       aria-label={title}
-      className={`modal ${drawer ? "drawer" : ""} ${wide ? "modal-wide" : ""}`}
+      className={`modal ${drawer ? "drawer" : ""} ${wide ? "modal-wide" : ""} ${closing ? "is-closing" : ""}`}
       onCancel={(event) => {
         event.preventDefault();
-        onClose();
+        close();
       }}
       onClick={(event) => {
         if (event.target === event.currentTarget) {
@@ -43,14 +54,14 @@ export default function Modal({
             event.clientY < r.top ||
             event.clientY > r.bottom
           )
-            onClose();
+            close();
         }
       }}
     >
       <button
         className="icon-button modal-close"
         aria-label="Закрыть"
-        onClick={onClose}
+        onClick={close}
       >
         <Icon name="close" />
       </button>
