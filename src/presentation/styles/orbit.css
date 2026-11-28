@@ -1,41 +1,4 @@
-/* Orbit transforms are driven by a damped angular spring in useOrbitSpring. */
-.orbit-showcase .showcase-inner {
-  min-height: 620px;
-  height: min(840px, calc(100svh - 100px));
-}
-.showcase-categories > button {
-  font-family: var(--display);
-  font-size: clamp(25px, 2.75vw, 38px);
-  line-height: 1.14;
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  color: transparent;
-  -webkit-text-stroke: 0.8px #868680;
-  transition:
-    color 0.25s,
-    transform 0.25s;
-  padding: 2px 0;
-  background: none;
-  text-align: left;
-}
-.showcase-categories > button:hover,
-.showcase-categories > button:focus-visible,
-.showcase-categories > button.category-current {
-  color: var(--ink);
-  -webkit-text-stroke-color: var(--ink);
-}
-.showcase-categories > button:hover {
-  transform: translateX(4px);
-}
-.showcase-categories {
-  z-index: 110;
-}
-.showcase-tools {
-  z-index: 110;
-}
-.category-subtitle {
-  animation: caption-in 0.5s ease both;
-}
+/* Spring geometry, cutout atlas and orbital motion. Layout lives in studio-home.css. */
 .orbit-collection {
   position: absolute;
   inset: 0;
@@ -306,9 +269,6 @@
   width: 15px;
   border-radius: 5px;
 }
-.orbit-showcase .showcase-bottom {
-  z-index: 105;
-}
 .motion-paused .orbit-float {
   animation-play-state: paused;
 }
@@ -400,164 +360,18 @@
     transform: rotate(360deg);
   }
 }
-@media (min-width: 1600px) {
-  .orbit-stage {
-    --orbit-radius: 400px;
-    --orbit-item-width: 390px;
-    top: 55px;
-  }
-}
-@media (max-width: 1100px) {
-  .orbit-stage {
-    --orbit-radius: 275px;
-    --orbit-item-width: 320px;
-    top: 95px;
-  }
-  .showcase-categories > button {
-    font-size: 28px;
-  }
-  .orbit-controls {
-    bottom: 150px;
-  }
-}
-@media (max-width: 760px) {
-  .orbit-showcase .showcase-inner {
-    min-height: 724px;
-    height: calc(100svh - 76px);
-    max-height: 880px;
-  }
-  .showcase-categories > button {
-    font-size: 22px;
-    line-height: 1.13;
-    -webkit-text-stroke-width: 0.6px;
-  }
-  .orbit-stage {
-    --orbit-radius: 140px;
-    --orbit-item-width: 255px;
-    top: 180px;
-    bottom: 221px;
-    left: -18px;
-    right: -18px;
-  }
-  .orbit-item {
-    top: 53%;
-    max-height: 310px;
-  }
-  .orbit-plane {
-    top: 45%;
-    height: 240px;
-  }
-  .orbit-floor-shadow {
-    width: 120px;
-    bottom: -8px;
-  }
-  .orbit-caption {
-    bottom: 100px;
-    width: 100%;
-  }
-  .orbit-name {
-    font-size: clamp(32px, 9vw, 40px);
-    margin: 8px 0 9px;
-    white-space: nowrap;
-  }
-  .caption-stack > div > span {
-    font-size: 8px;
-  }
-  .caption-stack p {
-    font-size: 10px;
-  }
-  .orbit-caption .showcase-cta {
-    min-height: 43px;
-    padding: 12px 20px;
-    margin-top: 17px;
-  }
-  .orbit-controls {
-    left: 0;
-    right: 0;
-    bottom: 160px;
-    justify-content: space-between;
-    pointer-events: none;
-  }
-  .orbit-arrow {
-    width: 35px;
-    height: 42px;
-    border: 0;
-    border-radius: 0;
-    pointer-events: auto;
-  }
-  .orbit-counter {
-    position: absolute;
-    right: 5px;
-    top: -315px;
-    font-size: 9px;
-  }
-  .orbit-dots {
-    bottom: 61px;
-  }
-  .orbit-dots > button {
-    width: 28px;
-    height: 30px;
-  }
-  .orbit-showcase .showcase-bottom > a {
-    display: none;
-  }
-  .orbit-showcase .showcase-bottom > .orbit-help {
-    display: block;
-    font-size: 7px;
-    letter-spacing: 0.035em;
-  }
-  .orbit-showcase .showcase-bottom > button {
-    font-size: 9px;
-  }
-  .orbit-showcase .showcase-bottom {
-    bottom: 15px;
-  }
-  .orbit-state {
-    inset: 235px 0 90px;
-  }
-  .orbit-state h1 {
-    font-size: 32px;
-  }
-}
-@media (max-width: 370px) {
-  .orbit-showcase .showcase-inner {
-    min-height: 685px;
-  }
-  .showcase-categories > button {
-    font-size: 20px;
-  }
-  .orbit-stage {
-    --orbit-radius: 115px;
-    --orbit-item-width: 225px;
-    top: 170px;
-  }
-  .orbit-counter {
-    top: -280px;
-  }
-  .orbit-name {
-    font-size: 31px;
-  }
-  .orbit-showcase .showcase-bottom {
-    gap: 8px;
-  }
-  .orbit-showcase .showcase-bottom > .orbit-help {
-    font-size: 6px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .orbit-float,
-  .caption-entering,
-  .caption-leaving,
-  .orbit-collection,
-  .category-subtitle {
-    animation: none;
-  }
-  .caption-leaving {
-    display: none;
-  }
+
+.orbit-sway {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 18%;
 }
 .orbit-item {
   opacity: var(--orbit-alpha);
+}
+.orbit-name {
+  overflow-wrap: anywhere;
 }
 .orbit-item-shadow {
   position: absolute;
@@ -565,7 +379,7 @@
   width: 190px;
   height: 14px;
   border-radius: 50%;
-  background: #414338;
+  background: #36373b;
   filter: blur(9px);
   opacity: calc(0.035 + var(--orbit-depth) * 0.13);
   pointer-events: none;
@@ -580,21 +394,17 @@
   top: 94%;
 }
 @media (max-width: 760px) {
-  .orbit-stage {
-    --orbit-radius: 280px;
-    --orbit-item-width: 245px;
-  }
   .orbit-item {
     opacity: clamp(0, calc((var(--orbit-depth) - 0.3) * 1.43), 1);
   }
   .orbit-item-shadow {
     width: 145px;
     height: 11px;
-    filter: blur(8px);
+    filter: blur(7px);
     opacity: clamp(0, calc((var(--orbit-depth) - 0.3) * 0.24), 0.16);
   }
   .shadow-pair {
-    top: 99%;
+    top: 88%;
   }
   .shadow-shoe {
     top: 82%;
@@ -603,37 +413,14 @@
     top: 91%;
   }
 }
-@media (max-width: 370px) {
-  .orbit-stage {
-    --orbit-radius: 245px;
-    --orbit-item-width: 220px;
+@media (prefers-reduced-motion: reduce) {
+  .orbit-float,
+  .caption-entering,
+  .caption-leaving,
+  .orbit-collection {
+    animation: none;
   }
-}
-@media (max-width: 760px) {
-  .shadow-pair {
-    top: 88%;
-  }
-  .orbit-item-shadow {
-    background: #33362c;
-    filter: blur(7px);
-  }
-}
-.orbit-name {
-  overflow-wrap: anywhere;
-}
-@media (max-width: 760px) {
-  .orbit-name {
-    white-space: normal;
-  }
-}
-@media (min-width: 761px) {
-  .orbit-caption {
-    bottom: 85px;
-  }
-  .orbit-dots {
-    bottom: 46px;
-  }
-  .orbit-showcase .showcase-bottom {
-    bottom: 15px;
+  .caption-leaving {
+    display: none;
   }
 }

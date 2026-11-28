@@ -1,39 +1,11 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Product } from "../../domain/models";
-import { assetUrl } from "../assets";
 import { money } from "../format";
 import { useStore } from "../state/StoreProvider";
 import Icon from "./Icon";
-export function ProductImage({
-  product,
-  className = "",
-  index = 0,
-}: {
-  product: Pick<Product, "images" | "name">;
-  className?: string;
-  index?: number;
-}) {
-  return (
-    <img
-      className={className}
-      src={assetUrl(
-        product.images[index] ||
-          product.images[0] ||
-          "/media/product-placeholder.svg",
-      )}
-      alt={product.name}
-      loading="lazy"
-      onError={(e) => {
-        const img = e.currentTarget;
-        if (!img.dataset.fallback) {
-          img.dataset.fallback = "true";
-          img.src = assetUrl("/media/product-placeholder.svg");
-        }
-      }}
-    />
-  );
-}
+import { OrbitArtwork } from "./ProductArtwork";
+export { ProductImage } from "./ProductImage";
 export default function ProductCard({ product }: { product: Product }) {
   const { favorites, toggleFavorite, setQuickView } = useStore();
   const favorite = favorites.includes(product.id);
@@ -44,7 +16,9 @@ export default function ProductCard({ product }: { product: Product }) {
           to={`/product/${product.id}`}
           aria-label={`Подробнее: ${product.name}`}
         >
-          <ProductImage product={product} />
+          <div className="card-artwork" aria-hidden="true">
+            <OrbitArtwork product={product} />
+          </div>
         </Link>
         {product.badge && (
           <span className={`badge ${product.oldPrice ? "badge-sale" : ""}`}>
@@ -60,7 +34,7 @@ export default function ProductCard({ product }: { product: Product }) {
           <Icon name="heart" size={20} />
         </button>
         <button className="quick-button" onClick={() => setQuickView(product)}>
-          <Icon name="eye" size={18} />
+          <Icon name="plus" size={20} />
           Быстрый просмотр
         </button>
       </div>

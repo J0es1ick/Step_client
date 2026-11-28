@@ -4,6 +4,7 @@ import { assetUrl } from "../assets";
 
 import { wrapIndex } from "../hooks/useOrbitSpring";
 import Icon from "./Icon";
+import { hasProductArtwork, OrbitArtwork } from "./ProductArtwork";
 
 // The original demo gets its locally created editorial views. Merchant-provided
 // galleries always take precedence, including a replaced cover photograph.
@@ -19,6 +20,12 @@ export function productPhotos(product: Product) {
       "/media/step-top-view.png",
     ];
   }
+  if (
+    hasProductArtwork(product) &&
+    product.id !== "sage-runner" &&
+    product.images.length === 1
+  )
+    return ["/media/step-orbit-collection.png", ...product.images];
   return product.images.length
     ? product.images
     : ["/media/product-placeholder.svg"];
@@ -141,21 +148,42 @@ export default function ProductGallery({ product }: { product: Product }) {
               className={`gallery-slide ${active === index ? "is-current" : ""}`}
               aria-hidden={active !== index}
             >
-              <img
-                className={`gallery-photo ${src === "/media/step-floating.png" ? "gallery-cutout" : ""}`}
-                src={assetUrl(src)}
-                alt={
-                  active === index ? `${product.name} — фото ${index + 1}` : ""
-                }
-                draggable={false}
-                decoding="async"
-                onError={fallback}
-                style={{
-                  transformOrigin: origin,
-                  transform:
-                    zoomed && active === index ? "scale(1.85)" : "scale(1)",
-                }}
-              />
+              {src === "/media/step-orbit-collection.png" ? (
+                <span
+                  className="gallery-artwork"
+                  role="img"
+                  aria-label={
+                    active === index
+                      ? `${product.name} — фото ${index + 1}`
+                      : undefined
+                  }
+                  style={{
+                    transformOrigin: origin,
+                    transform:
+                      zoomed && active === index ? "scale(1.85)" : "scale(1)",
+                  }}
+                >
+                  <OrbitArtwork product={product} />
+                </span>
+              ) : (
+                <img
+                  className={`gallery-photo ${src === "/media/step-floating.png" ? "gallery-cutout" : ""}`}
+                  src={assetUrl(src)}
+                  alt={
+                    active === index
+                      ? `${product.name} — фото ${index + 1}`
+                      : ""
+                  }
+                  draggable={false}
+                  decoding="async"
+                  onError={fallback}
+                  style={{
+                    transformOrigin: origin,
+                    transform:
+                      zoomed && active === index ? "scale(1.85)" : "scale(1)",
+                  }}
+                />
+              )}
             </span>
           ))}
         </button>
@@ -207,12 +235,18 @@ export default function ProductGallery({ product }: { product: Product }) {
                 aria-pressed={active === index}
                 onClick={() => select(index)}
               >
-                <img
-                  src={assetUrl(src)}
-                  alt=""
-                  draggable={false}
-                  onError={fallback}
-                />
+                {src === "/media/step-orbit-collection.png" ? (
+                  <span className="thumbnail-artwork" aria-hidden="true">
+                    <OrbitArtwork product={product} />
+                  </span>
+                ) : (
+                  <img
+                    src={assetUrl(src)}
+                    alt=""
+                    draggable={false}
+                    onError={fallback}
+                  />
+                )}
               </button>
             ))}
           </div>

@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Product } from "../../domain/models";
-import { assetUrl } from "../assets";
 import { money } from "../format";
 import {
   useOrbitSpring,
@@ -10,8 +9,7 @@ import {
 } from "../hooks/useOrbitSpring";
 import { useStore } from "../state/StoreProvider";
 import Icon from "./Icon";
-import IndieNote from "./IndieNote";
-import { ProductImage } from "./ProductCard";
+import { OrbitArtwork } from "./ProductArtwork";
 
 type Selection = "accessories" | "clothing" | "sneakers" | "shoes";
 const categoryOptions: { id: Selection; label: string; subtitle: string }[] = [
@@ -20,53 +18,6 @@ const categoryOptions: { id: Selection; label: string; subtitle: string }[] = [
   { id: "sneakers", label: "КРОССОВКИ", subtitle: "Для движения без границ." },
   { id: "shoes", label: "ОБУВЬ", subtitle: "Форма. Движение. Ты." },
 ];
-
-// Cutouts are only used with the original demo photos. An edited/new product uses its own image.
-const demoArtwork: Record<string, { source: string; cell: number }> = {
-  "city-white": { source: "photo-1600269452121-4f2416e55c28", cell: 0 },
-  "terra-walk": { source: "photo-1549298916-b41d501d3772", cell: 1 },
-  "cloud-run": { source: "photo-1542291026-7eec264c27ff", cell: 2 },
-  "weekend-hoodie": { source: "photo-1556821840-3a63f95609a7", cell: 3 },
-  "essential-tee": { source: "photo-1521572163474-6864f9cf17ab", cell: 4 },
-  "daily-pack": { source: "photo-1553062407-98eeb64c6a62", cell: 5 },
-  "retro-court": { source: "photo-1600185365483-26d7a4cc7519", cell: 0 },
-};
-export function OrbitArtwork({ product }: { product: Product }) {
-  const [failed, setFailed] = useState(false);
-  const artwork = demoArtwork[product.id];
-  if (
-    !failed &&
-    product.id === "sage-runner" &&
-    product.images[0] === "/media/step-hero.png"
-  )
-    return (
-      <img
-        className="orbit-cutout"
-        src={assetUrl("/media/step-floating.png")}
-        alt=""
-        draggable={false}
-        onError={() => setFailed(true)}
-      />
-    );
-  if (!failed && artwork && product.images[0]?.includes(artwork.source))
-    return (
-      <span
-        className={`orbit-cutout orbit-sprite sprite-${artwork.cell}`}
-        role="img"
-        aria-label={product.name}
-      >
-        <img
-          src={assetUrl("/media/step-orbit-collection.png")}
-          alt=""
-          draggable={false}
-          onError={() => setFailed(true)}
-        />
-      </span>
-    );
-  return (
-    <ProductImage product={product} className="orbit-cutout orbit-photo" />
-  );
-}
 
 function ProductCaption({
   product,
@@ -358,27 +309,19 @@ export function OrbitCollection({
           />
         ))}
       </div>
-      <div className="showcase-bottom">
-        <a
-          href="#collection"
-          onClick={(event) => {
-            event.preventDefault();
-            const collection = document.getElementById("collection");
-            collection?.focus({ preventScroll: true });
-            collection?.scrollIntoView({
-              behavior: reduced ? "auto" : "smooth",
-            });
-          }}
-        >
-          Листай. Находи своё. <Icon name="arrow" size={16} />
-        </a>
-        <span className="orbit-help">
-          {count > 1 ? "ПЕРЕТАЩИ, ЧТОБЫ ИССЛЕДОВАТЬ" : "РАССМОТРИ БЛИЖЕ"}
-        </span>
-        <button onClick={() => onPreview(product)}>
-          Быстрый просмотр <Icon name="plus" size={16} />
-        </button>
-      </div>
+      <span className="orbit-help">Потяни, чтобы посмотреть коллекцию</span>
+      <a
+        className="orbit-browse"
+        href="#collection"
+        onClick={(event) => {
+          event.preventDefault();
+          const collection = document.getElementById("collection");
+          collection?.focus({ preventScroll: true });
+          collection?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+        }}
+      >
+        К подборке <Icon name="arrow" size={13} />
+      </a>
       <span
         className="sr-only"
         role="status"
@@ -427,7 +370,7 @@ export default function Showcase() {
           </span>
         </nav>
         <div className="showcase-tools">
-          <span>EVERYDAY EDIT / 2026</span>
+          <span>FORM / FUNCTION / FEELING</span>
           <button
             className="motion-toggle"
             aria-label={motion ? "Остановить анимацию" : "Включить анимацию"}
@@ -437,39 +380,29 @@ export default function Showcase() {
             <Icon name={motion ? "pause" : "play"} size={15} />
           </button>
         </div>
-        <IndieNote />
         <div className="showcase-intro">
-          <span className="eyebrow">ХОРОШИЕ ВЕЩИ. ТВОИ ПРАВИЛА.</span>
-          <img
-            className="hero-lettering"
-            src={assetUrl("/media/step-your-move.png")}
-            alt="Твой ход"
-            width="640"
-            height="480"
-          />
+          <span className="hero-outline" aria-hidden="true">
+            STEP
+          </span>
+          <span className="eyebrow">DESIGNED FOR YOUR EVERYDAY</span>
+          <div className="hero-title">
+            Движение.
+            <br />В твоём
+            <br />
+            <em>стиле.</em>
+          </div>
           <p>
-            Для больших планов.
-            <br />И просто хорошего дня.
+            Выразительные силуэты. Лёгкость в каждой детали. Твоя новая точка
+            отсчёта.
           </p>
           <Link className="button hero-catalog" to="/catalog">
-            Найти своё <Icon name="diagonal" size={20} />
+            Открыть коллекцию <Icon name="diagonal" size={20} />
           </Link>
-          <span className="hero-handnote" aria-hidden="true">
-            будь собой. это идёт тебе :)
-          </span>
+          <div className="hero-signature">
+            <span>01 — THE EVERYDAY EDIT</span>
+            <span>STEP STUDIO ®</span>
+          </div>
         </div>
-        <div className="hero-blob" aria-hidden="true" />
-        <svg
-          className="hero-doodles"
-          viewBox="0 0 600 500"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path d="m63 135 12-29 8 29 28 9-28 9-9 29-9-29-29-8Z" />
-          <path d="m486 298 9-25 9 25 22 8-23 9-8 23-8-23-22-9Z" />
-          <path d="m91 310-23 18m34-2-11 21m405-222 14-21m-1 36 23-8" />
-          <path d="M420 412c58 18 113-9 94-36-11-16-31-7-23 9 10 20 51 4 61-21m-14 4 15-8 3 18" />
-        </svg>
         {loading ? (
           <div className="orbit-state" role="status">
             <span className="orbit-loader" />

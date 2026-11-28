@@ -5,7 +5,7 @@ import { Order } from "../../domain/models";
 import Icon from "../components/Icon";
 import { Breadcrumbs, Empty } from "../components/Layout";
 import Modal from "../components/Modal";
-import { ProductImage } from "../components/ProductCard";
+import { OrbitArtwork } from "../components/ProductArtwork";
 import { money } from "../format";
 import { useStore } from "../state/StoreProvider";
 
@@ -19,10 +19,17 @@ export function CartItems({ compact = false }: { compact?: boolean }) {
           <article className="cart-item" key={`${line.productId}-${line.size}`}>
             <Link
               className="cart-item-image"
+              aria-label={`Открыть ${p?.name || "товар"}`}
               to={`/product/${line.productId}`}
               onClick={() => setCartOpen(false)}
             >
-              {p ? <ProductImage product={p} /> : <Icon name="box" size={30} />}
+              {p ? (
+                <span className="cart-item-artwork" aria-hidden="true">
+                  <OrbitArtwork product={p} />
+                </span>
+              ) : (
+                <Icon name="box" size={30} />
+              )}
             </Link>
             <div className="cart-item-info">
               <span className="muted small">
@@ -48,7 +55,9 @@ export function CartItems({ compact = false }: { compact?: boolean }) {
                 >
                   <Icon name="minus" size={15} />
                 </button>
-                <span>{line.quantity}</span>
+                <span key={line.quantity} className="quantity-value">
+                  {line.quantity}
+                </span>
                 <button
                   type="button"
                   aria-label={`Увеличить количество ${p?.name}`}

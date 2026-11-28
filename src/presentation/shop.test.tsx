@@ -311,7 +311,7 @@ test("collection link focuses the section without replacing the demo route hash"
     </MemoryRouter>,
   );
   const click = new MouseEvent("click", { bubbles: true, cancelable: true });
-  fireEvent(screen.getByRole("link", { name: /Листай. Находи своё/ }), click);
+  fireEvent(screen.getByRole("link", { name: "К подборке" }), click);
   expect(click.defaultPrevented).toBe(true);
   expect(screen.getByText("Collection")).toHaveFocus();
   expect(scroll).toHaveBeenCalledWith({ behavior: "auto" });

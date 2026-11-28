@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import GraffitiMark from "../components/GraffitiMark";
 import Icon from "../components/Icon";
 import ProductCard, { ProductsState } from "../components/ProductCard";
-import Showcase, { OrbitArtwork } from "../components/Showcase";
+import Showcase from "../components/Showcase";
+import { OrbitArtwork } from "../components/ProductArtwork";
 import { useStore } from "../state/StoreProvider";
 
 const categories = [
@@ -36,20 +36,22 @@ const categories = [
 export default function Home() {
   const { products, loading, error } = useStore();
   const [tab, setTab] = useState("all");
+  const featuredApparel = products.find(
+    (product) => product.category === "clothing",
+  );
   const featured = products
     .filter((product) => tab === "all" || product.category === tab)
     .slice(0, 4);
   return (
     <>
       <Showcase />
-      <div className="mood-strip" aria-hidden="true">
-        <span>ХОРОШИЙ ДЕНЬ</span>
-        <i>✳</i>
-        <span>НАЧИНАЕТСЯ С ТЕБЯ</span>
-        <i>✳</i>
-        <span>MAKE YOUR MOVE</span>
-        <i>✳</i>
-        <span>ХОРОШИЙ ДЕНЬ</span>
+      <div
+        className="collection-values container"
+        aria-label="Философия коллекции"
+      >
+        <span>Меньше лишнего. Больше тебя.</span>
+        <span>Обувь / Одежда / Детали</span>
+        <span>Everyday, elevated.</span>
       </div>
       <div className="container">
         <section
@@ -57,9 +59,7 @@ export default function Home() {
           aria-labelledby="category-title"
         >
           <div className="section-heading">
-            <h2 id="category-title">
-              Что по <span className="hand-underline">настроению?</span>
-            </h2>
+            <h2 id="category-title">Твой следующий шаг.</h2>
             <Link className="text-link" to="/catalog">
               Смотреть всё <Icon name="arrow" size={18} />
             </Link>
@@ -76,9 +76,7 @@ export default function Home() {
                   to={`/catalog?category=${category.id}`}
                 >
                   <span className="category-note">{category.note}</span>
-                  <span className="category-doodle" aria-hidden="true">
-                    {index % 2 ? "✷" : "✳"}
-                  </span>
+                  <span className="category-number">0{index + 1}</span>
                   <div className="category-art" aria-hidden="true">
                     {product && <OrbitArtwork product={product} />}
                   </div>
@@ -94,34 +92,28 @@ export default function Home() {
           </div>
         </section>
         <section className="style-story">
-          <GraffitiMark />
           <div className="story-copy">
-            <span className="eyebrow">ПОВОД НЕ НУЖЕН</span>
+            <span className="eyebrow">THE OFF-DUTY UNIFORM / 02</span>
             <h2>
-              БОЛЬШЕ
+              Комфорт.
               <br />
-              <span>ТЕБЯ.</span>
-              <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
-                <circle cx="50" cy="50" r="42" />
-                <path d="M29 56q21 27 43-3M34 31v13m30-15v13" />
-              </svg>
+              <span>Без компромиссов.</span>
             </h2>
             <p>
-              Выходи за привычное. Смешивай любимое.
-              <br />
-              Самое классное в твоём образе — ты.
+              Мягкие фактуры, свободные формы и вещи, к которым хочется
+              возвращаться. Твой ритм задаёт правила.
             </p>
-            <Link className="button" to="/catalog?collection=weekend">
-              Собрать свой образ <Icon name="arrow" size={20} />
+            <Link className="button" to="/catalog?category=clothing">
+              Коллекция одежды <Icon name="diagonal" size={20} />
             </Link>
           </div>
-          <span className="story-stamp" aria-hidden="true">
-            GOOD
-            <br />
-            THINGS
-            <br />
-            AHEAD ↗
-          </span>
+          <div className="story-product" aria-hidden="true">
+            <span className="story-wordmark">SOFT</span>
+            {featuredApparel && <OrbitArtwork product={featuredApparel} />}
+            <span className="story-product-tag">
+              WEEKEND ESSENTIALS <Icon name="plus" size={16} />
+            </span>
+          </div>
         </section>
         <section
           className="section collection-section"
@@ -130,10 +122,8 @@ export default function Home() {
         >
           <div className="section-heading">
             <div>
-              <span className="eyebrow">ПРИСМОТРИСЬ. ВДРУГ ЭТО ОНО?</span>
-              <h2>
-                В самое <span className="hand-underline">сердечко.</span>
-              </h2>
+              <span className="eyebrow">THE CURATED SELECTION</span>
+              <h2>Выбрано для тебя.</h2>
             </div>
             <Link className="text-link" to="/catalog">
               Весь каталог <Icon name="diagonal" size={18} />
@@ -157,7 +147,7 @@ export default function Home() {
                 </button>
               ))}
             </div>
-            <span className="collection-index">ВЫБРАНО С ЛЮБОВЬЮ ♡</span>
+            <span className="collection-index">ФОРМА, КОТОРАЯ ОСТАЁТСЯ</span>
           </div>
           {loading || error ? (
             <ProductsState />

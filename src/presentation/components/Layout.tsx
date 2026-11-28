@@ -137,13 +137,15 @@ export function Footer() {
       <div className="container">
         <div className="footer-manifesto">
           <div>
-            <span className="eyebrow">ЗАМЕТКА НА КАЖДЫЙ ДЕНЬ</span>
+            <span className="eyebrow">MAKE YOUR NEXT MOVE</span>
             <h2>
-              Хорошо <em>быть собой.</em>
+              Твой ритм.
+              <br />
+              <em>Твои правила.</em>
             </h2>
           </div>
-          <Link to="/catalog" className="footer-sticker">
-            Найти своё <Icon name="diagonal" size={22} />
+          <Link to="/catalog" className="footer-cta">
+            В коллекцию <Icon name="diagonal" size={22} />
           </Link>
         </div>
         <div className="footer-main">
@@ -241,5 +243,45 @@ export function Empty({
         <Icon name="arrow" size={18} />
       </Link>
     </div>
+  );
+}
+
+export function MobileNav() {
+  const { user, cart, favorites, setCartOpen, setAuthOpen } = useStore();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const count = cart.reduce((sum, line) => sum + line.quantity, 0);
+  return (
+    <nav className="mobile-dock" aria-label="Мобильная навигация">
+      <NavLink to="/" end aria-label="Главная">
+        <Icon name="home" size={21} />
+        <span>Главная</span>
+      </NavLink>
+      <NavLink to="/catalog" aria-label="Каталог">
+        <Icon name="search" size={21} />
+        <span>Каталог</span>
+      </NavLink>
+      <button
+        className={location.pathname === "/cart" ? "active" : ""}
+        aria-label={`Открыть корзину, ${count} товаров`}
+        onClick={() => setCartOpen(true)}
+      >
+        <Icon name="bag" size={21} />
+        {count > 0 && <b key={count}>{count}</b>}
+        <span>Корзина</span>
+      </button>
+      <NavLink to="/favorites" aria-label={`Избранное, ${favorites.length}`}>
+        <Icon name="heart" size={21} />
+        <span>Избранное</span>
+      </NavLink>
+      <button
+        className={location.pathname === "/account" ? "active" : ""}
+        aria-label="Открыть профиль"
+        onClick={() => (user ? navigate("/account") : setAuthOpen(true))}
+      >
+        <Icon name="user" size={21} />
+        <span>Профиль</span>
+      </button>
+    </nav>
   );
 }

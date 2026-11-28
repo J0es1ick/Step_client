@@ -6,7 +6,12 @@ import { ShopGateway } from "../application/ports/shop-gateway";
 import AuthModal from "../presentation/components/Auth";
 import DemoBanner from "../presentation/components/DemoBanner";
 import Icon from "../presentation/components/Icon";
-import { Empty, Footer, Header } from "../presentation/components/Layout";
+import {
+  Empty,
+  Footer,
+  Header,
+  MobileNav,
+} from "../presentation/components/Layout";
 import { useShopMotion } from "../presentation/hooks/useShopMotion";
 import Account from "../presentation/pages/Account";
 import Admin from "../presentation/pages/Admin";
@@ -77,6 +82,7 @@ function ShopRoutes() {
         </Routes>
       </main>
       <Footer />
+      <MobileNav />
       <QuickView />
       <CartDrawer />
       <AuthModal />

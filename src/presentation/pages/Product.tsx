@@ -175,6 +175,10 @@ export function ProductDetails({
           </div>
         )}
         <div className="purchase-actions">
+          <div className="purchase-price">
+            <span>Твой выбор</span>
+            <strong>{money(product.price)}</strong>
+          </div>
           <div className="add-row">
             <button
               className={`button add-to-cart ${added ? "button-added" : ""}`}

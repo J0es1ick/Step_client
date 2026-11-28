@@ -1,5 +1,6 @@
 import React from "react";
 const paths: Record<string, React.ReactNode> = {
+  home: <path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3V10Z" />,
   pause: <path d="M8 5v14M16 5v14" />,
   play: <path d="m7 4 13 8-13 8V4Z" />,
   arrow: (
