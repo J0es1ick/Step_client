@@ -10,4 +10,7 @@
 @import "./studio-home.css";
 @import "./studio-cards.css";
 @import "./studio-layout.css";
+@import "./studio-product.css";
+@import "./studio-checkout.css";
+@import "./studio-workspace.css";
 @import "./motion.css";

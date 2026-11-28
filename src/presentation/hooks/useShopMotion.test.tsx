@@ -100,3 +100,17 @@ test("content stays visible when IntersectionObserver is unavailable", () => {
   render(<Shop />);
   expect(screen.getByTestId("block")).not.toHaveAttribute("data-motion");
 });
+
+test("pointer focus does not interrupt a running reveal, while keyboard focus exposes it", () => {
+  render(<Shop />);
+  const block = screen.getByTestId("block");
+  const link = screen.getByRole("link", { name: "Каталог" });
+  act(() => Observer.instances[0].intersect(block, true));
+  const matches = jest.spyOn(link, "matches").mockReturnValue(false);
+  fireEvent.focusIn(link);
+  expect(block).toHaveAttribute("data-motion", "shown");
+  matches.mockReturnValue(true);
+  fireEvent.focusIn(link);
+  expect(block).toHaveAttribute("data-motion", "done");
+  matches.mockRestore();
+});

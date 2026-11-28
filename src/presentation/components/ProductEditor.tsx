@@ -83,146 +83,165 @@ export default function ProductEditor({
       title={product ? "Редактирование товара" : "Новый товар"}
       onClose={close}
       wide
+      className="editor-modal"
     >
       <div className="admin-editor">
-        <span className="eyebrow">КАТАЛОГ STEP</span>
-        <h2>{product ? "Редактировать товар" : "Добавить товар"}</h2>
+        <div className="editor-heading">
+          <span className="eyebrow">CATALOG / ТОВАР</span>
+          <h2>{product ? "Редактировать товар" : "Добавить товар"}</h2>
+          <p>{product ? product.name : "Новая модель в коллекции STEP"}</p>
+        </div>
         <form onSubmit={submit}>
-          <div className="form-grid">
+          <fieldset className="editor-section">
+            <legend>
+              <span>01</span> Основные данные
+            </legend>
+            <div className="form-grid">
+              <label className="field">
+                Название
+                <input
+                  name="name"
+                  defaultValue={initial.name}
+                  required
+                  minLength={2}
+                  maxLength={120}
+                />
+              </label>
+              <label className="field">
+                Бренд
+                <input
+                  name="brand"
+                  defaultValue={initial.brand}
+                  required
+                  maxLength={80}
+                />
+              </label>
+              <label className="field">
+                Категория
+                <select name="category" defaultValue={initial.category}>
+                  {Object.entries(categories).map(([id, label]) => (
+                    <option key={id} value={id}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="field">
+                Для кого
+                <select name="gender" defaultValue={initial.gender}>
+                  <option value="unisex">Унисекс</option>
+                  <option value="women">Женщинам</option>
+                  <option value="men">Мужчинам</option>
+                </select>
+              </label>
+              <label className="field">
+                Цена, ₽
+                <input
+                  name="price"
+                  type="number"
+                  defaultValue={initial.price}
+                  required
+                  min="1"
+                  max="1000000"
+                  step="1"
+                />
+              </label>
+              <label className="field">
+                Старая цена, ₽
+                <input
+                  name="oldPrice"
+                  type="number"
+                  defaultValue={initial.oldPrice || ""}
+                  min="1"
+                  max="1000000"
+                  step="1"
+                />
+              </label>
+              <label className="field">
+                Цвет
+                <input
+                  name="color"
+                  defaultValue={initial.color}
+                  maxLength={80}
+                  required
+                />
+              </label>
+              <label className="field">
+                Образец цвета
+                <input
+                  type="color"
+                  name="colorHex"
+                  defaultValue={initial.colorHex}
+                />
+              </label>
+            </div>
+          </fieldset>
+          <fieldset className="editor-section">
+            <legend>
+              <span>02</span> О модели
+            </legend>
             <label className="field">
-              Название
-              <input
-                name="name"
-                defaultValue={initial.name}
+              Описание
+              <textarea
+                name="description"
+                rows={3}
+                defaultValue={initial.description}
+                minLength={10}
+                maxLength={2000}
                 required
-                minLength={2}
-                maxLength={120}
               />
             </label>
             <label className="field">
-              Бренд
+              Состав и материал
               <input
-                name="brand"
-                defaultValue={initial.brand}
+                name="material"
+                defaultValue={initial.material}
+                maxLength={500}
+              />
+            </label>
+          </fieldset>
+          <fieldset className="editor-section">
+            <legend>
+              <span>03</span> Витрина и публикация
+            </legend>
+            <label className="field">
+              Фотографии — одна ссылка на строку
+              <textarea
+                name="images"
+                rows={3}
+                defaultValue={initial.images.join("\n")}
                 required
-                maxLength={80}
+                placeholder="https://…"
               />
+              <small>
+                HTTPS-ссылки или локальные файлы /media/. До 8 фотографий.
+              </small>
             </label>
+            {!product && <StockField stock={initial.stock} />}
+            {product && (
+              <p className="muted small">
+                Количество по размерам меняется отдельно — кнопкой «Остатки» в
+                списке товаров.
+              </p>
+            )}
             <label className="field">
-              Категория
-              <select name="category" defaultValue={initial.category}>
-                {Object.entries(categories).map(([id, label]) => (
-                  <option key={id} value={id}>
-                    {label}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="field">
-              Для кого
-              <select name="gender" defaultValue={initial.gender}>
-                <option value="unisex">Унисекс</option>
-                <option value="women">Женщинам</option>
-                <option value="men">Мужчинам</option>
-              </select>
-            </label>
-            <label className="field">
-              Цена, ₽
+              Метка
               <input
-                name="price"
-                type="number"
-                defaultValue={initial.price}
-                required
-                min="1"
-                max="1000000"
-                step="1"
+                name="badge"
+                defaultValue={initial.badge}
+                maxLength={30}
+                placeholder="Например, Новинка"
               />
             </label>
-            <label className="field">
-              Старая цена, ₽
+            <label className="checkbox-label">
               <input
-                name="oldPrice"
-                type="number"
-                defaultValue={initial.oldPrice || ""}
-                min="1"
-                max="1000000"
-                step="1"
+                name="active"
+                type="checkbox"
+                defaultChecked={initial.active}
               />
+              Показывать в каталоге
             </label>
-            <label className="field">
-              Цвет
-              <input
-                name="color"
-                defaultValue={initial.color}
-                maxLength={80}
-                required
-              />
-            </label>
-            <label className="field">
-              Образец цвета
-              <input
-                type="color"
-                name="colorHex"
-                defaultValue={initial.colorHex}
-              />
-            </label>
-          </div>
-          <label className="field">
-            Описание
-            <textarea
-              name="description"
-              rows={3}
-              defaultValue={initial.description}
-              minLength={10}
-              maxLength={2000}
-              required
-            />
-          </label>
-          <label className="field">
-            Состав и материал
-            <input
-              name="material"
-              defaultValue={initial.material}
-              maxLength={500}
-            />
-          </label>
-          <label className="field">
-            Фотографии — одна ссылка на строку
-            <textarea
-              name="images"
-              rows={3}
-              defaultValue={initial.images.join("\n")}
-              required
-              placeholder="https://…"
-            />
-            <small>
-              HTTPS-ссылки или локальные файлы /media/. До 8 фотографий.
-            </small>
-          </label>
-          {!product && <StockField stock={initial.stock} />}
-          {product && (
-            <p className="muted small">
-              Количество по размерам меняется отдельно — кнопкой «Остатки» в
-              списке товаров.
-            </p>
-          )}
-          <label className="field">
-            Метка
-            <input
-              name="badge"
-              defaultValue={initial.badge}
-              maxLength={30}
-              placeholder="Например, Новинка"
-            />
-          </label>
-          <label className="checkbox-label">
-            <input
-              name="active"
-              type="checkbox"
-              defaultChecked={initial.active}
-            />
-            Показывать в каталоге
-          </label>
+          </fieldset>{" "}
           {error && !conflict && (
             <div className="form-error" role="alert">
               {error}

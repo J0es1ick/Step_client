@@ -2,22 +2,6 @@
   .container {
     width: calc(100% - 56px);
   }
-  .product-detail {
-    gap: 28px;
-  }
-  .purchase-actions {
-    padding: 14px;
-    gap: 10px;
-    grid-template-columns: 1fr;
-  }
-  .purchase-price {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .purchase-price > span {
-    font-size: 10px;
-  }
   .catalog-layout {
     gap: 20px;
     grid-template-columns: 180px minmax(0, 1fr);
@@ -168,7 +152,6 @@
     margin-block: 26px;
   }
   .page-heading h1,
-  .account-welcome h1,
   .info-page h1 {
     font-size: 36px;
   }
@@ -210,191 +193,16 @@
     padding: 24px;
     border-radius: 24px;
   }
-  .product-detail {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 26px;
-  }
-  .product-gallery {
-    position: static;
-  }
-  .product-stage,
-  .quick-detail .product-stage {
-    border-radius: 26px;
-    aspect-ratio: 1 / 1.12;
-  }
-  .product-info {
-    padding: 0;
-  }
-  .product-info h1,
-  .quick-detail .product-info h1 {
-    font-size: 38px;
-  }
-  .gallery-wordmark {
-    font-size: 55vw;
-  }
-  .gallery-footnote {
-    font-size: 6px;
-  }
-  .purchase-actions {
-    position: static;
-    bottom: auto;
-    z-index: 6;
-    padding: 14px;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 12px;
-    border-radius: 22px;
-  }
-  .purchase-price {
-    display: grid;
-  }
-  .purchase-price > span {
-    font-size: 7px;
-  }
-  .purchase-price strong {
-    font-size: 17px;
-  }
-  .add-row .add-to-cart {
-    padding: 12px;
-    min-height: 46px;
-  }
-  .add-button-content {
-    font-size: 10px;
-    gap: 7px;
-  }
-  .add-button-content > svg {
-    width: 16px;
-  }
-  .add-row .add-to-cart > svg {
-    display: none;
-  }
-  .add-row .save-product {
-    flex-basis: 40px;
-    width: 40px;
-    min-height: 44px;
-  }
-  .save-product svg {
-    width: 20px;
-  }
-  .cart-receipt {
-    grid-template-columns: 25px minmax(0, 1fr) auto;
-    padding: 10px;
-    gap: 8px;
-  }
-  .cart-receipt > span:nth-child(2) {
-    font-size: 9px;
-  }
-  .cart-receipt > span > span {
-    font-size: 8px;
-  }
-  .cart-receipt > .text-link {
-    font-size: 9px;
-    grid-column: auto;
-  }
-  .receipt-check {
-    width: 25px;
-    height: 25px;
-  }
-  .quick-detail {
-    padding: 60px 18px 18px;
-  }
-  .quick-detail .purchase-actions {
-    bottom: 0;
-    grid-template-columns: 1fr;
-  }
   .modal {
     width: calc(100% - 24px);
     border-radius: 25px;
     max-height: 92dvh;
-  }
-  .drawer {
-    width: min(480px, 100%);
-    max-height: 100dvh;
-    border-radius: 25px 0 0 25px;
-    padding: 28px 22px;
-  }
-  .drawer-summary {
-    padding: 22px;
-  }
-  .drawer-heading h2 {
-    font-size: 28px;
-  }
-  .checkout-layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 25px;
-  }
-  .checkout-fields,
-  .checkout-signin,
-  .order-summary {
-    padding: 24px;
-    border-radius: 24px;
-  }
-  .cart-item-info h3 {
-    font-size: 13px;
-  }
-  .cart-item-end strong {
-    font-size: 12px;
-  }
-  .quantity-control button {
-    min-width: 32px;
-    min-height: 32px;
   }
   .auth-form {
     padding: 38px 24px 28px;
   }
   .auth-form h2 {
     font-size: 28px;
-  }
-  .account-welcome {
-    gap: 15px;
-  }
-  .account-welcome h1 {
-    font-size: 29px;
-  }
-  .avatar {
-    width: 58px;
-    height: 58px;
-    border-radius: 18px;
-  }
-  .account-nav {
-    padding: 7px;
-    gap: 4px;
-    overflow-x: auto;
-  }
-  .account-nav > a,
-  .account-nav > button {
-    padding: 12px;
-    font-size: 10px;
-    flex-shrink: 0;
-  }
-  .account-panel {
-    padding: 24px 20px;
-  }
-  .order-card {
-    padding: 18px;
-  }
-  .admin-stats {
-    gap: 12px;
-  }
-  .admin-stats > div {
-    padding: 21px;
-    border-radius: 20px;
-  }
-  .admin-stats strong {
-    font-size: 27px;
-  }
-  .admin-stats svg {
-    width: 32px;
-    height: 32px;
-    padding: 7px;
-  }
-  .admin-editor {
-    padding: 42px 22px 22px;
-  }
-  .admin-toolbar {
-    gap: 16px;
-  }
-  .admin-toolbar .button {
-    min-height: 44px;
   }
   .info-body {
     padding: 25px;
@@ -420,29 +228,5 @@
   }
   .section-heading h2 {
     font-size: 23px;
-  }
-  .purchase-actions {
-    gap: 8px;
-    padding: 11px;
-  }
-  .purchase-price strong {
-    font-size: 15px;
-  }
-  .add-row .add-to-cart {
-    padding: 11px 9px;
-  }
-  .add-button-content {
-    font-size: 9px;
-  }
-  .add-row .save-product {
-    width: 36px;
-    flex-basis: 36px;
-  }
-  .cart-receipt {
-    grid-template-columns: 25px minmax(0, 1fr);
-  }
-  .cart-receipt > .text-link {
-    grid-column: 2;
-    justify-self: start;
   }
 }

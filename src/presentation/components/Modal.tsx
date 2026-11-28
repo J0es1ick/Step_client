@@ -8,12 +8,14 @@ export default function Modal({
   onClose,
   drawer = false,
   wide = false,
+  className = "",
 }: {
   children: React.ReactNode;
   title: string;
   onClose: () => void;
   drawer?: boolean;
   wide?: boolean;
+  className?: string;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [closing, setClosing] = useState(false);
@@ -40,7 +42,7 @@ export default function Modal({
     <dialog
       ref={ref}
       aria-label={title}
-      className={`modal ${drawer ? "drawer" : ""} ${wide ? "modal-wide" : ""} ${closing ? "is-closing" : ""}`}
+      className={`modal ${className} ${drawer ? "drawer" : ""} ${wide ? "modal-wide" : ""} ${closing ? "is-closing" : ""}`}
       onCancel={(event) => {
         event.preventDefault();
         close();

@@ -47,9 +47,8 @@ export function ProductDetails({
   };
   return (
     <div className={`product-detail ${quick ? "quick-detail" : ""}`}>
-      <ProductGallery product={product} />
-      <div className="product-info">
-        <div className="product-title-block">
+      <div className="product-title-block">
+        <div className="product-title-copy">
           <span className="eyebrow">
             {product.brand} · {categories[product.category]}
           </span>
@@ -59,7 +58,19 @@ export function ProductDetails({
             {product.oldPrice && <del>{money(product.oldPrice)}</del>}
           </div>
         </div>
-        <p className="detail-description">{product.description}</p>
+        <button
+          className={`button button-outline save-product ${favorite ? "is-favorite" : ""}`}
+          aria-label={
+            favorite ? "Убрать из избранного" : "Добавить в избранное"
+          }
+          aria-pressed={favorite}
+          onClick={() => toggleFavorite(product.id)}
+        >
+          <Icon name="heart" />
+        </button>
+      </div>
+      <ProductGallery product={product} />
+      <div className="product-info">
         <div className="color-choice">
           <span
             className="color-dot"
@@ -178,7 +189,7 @@ export function ProductDetails({
         )}
         <div className="purchase-actions">
           <div className="purchase-price">
-            <span>Твой выбор</span>
+            <span>{size ? `Размер ${size}` : "Выбери размер"}</span>
             <strong>{money(product.price)}</strong>
           </div>
           <div className="add-row">
@@ -200,16 +211,6 @@ export function ProductDetails({
               </span>
               <Icon name="arrow" size={19} />
             </button>
-            <button
-              className={`button button-outline save-product ${favorite ? "is-favorite" : ""}`}
-              aria-label={
-                favorite ? "Убрать из избранного" : "Добавить в избранное"
-              }
-              aria-pressed={favorite}
-              onClick={() => toggleFavorite(product.id)}
-            >
-              <Icon name="heart" />
-            </button>
           </div>
           <div
             className={`cart-feedback ${added ? "is-visible" : ""}`}
@@ -221,7 +222,7 @@ export function ProductDetails({
                   <Icon name="check" size={17} />
                 </span>
                 <span>
-                  <strong>Отличный выбор.</strong>
+                  <strong>В корзине</strong>
                   <span>Размер {size} уже в корзине</span>
                 </span>
                 <button
@@ -261,11 +262,15 @@ export function ProductDetails({
             to={`/product/${product.id}`}
             onClick={() => setQuickView(null)}
           >
-            Всё о товаре <Icon name="arrow" size={18} />
+            Открыть карточку <Icon name="arrow" size={18} />
           </Link>
         ) : (
           <div className="product-accordions">
             <details open>
+              <summary>О модели</summary>
+              <p className="detail-description">{product.description}</p>
+            </details>
+            <details>
               <summary>Состав и уход</summary>
               <p>{product.material}</p>
               <p>

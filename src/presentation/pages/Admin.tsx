@@ -5,9 +5,14 @@ import Icon from "../components/Icon";
 import { Breadcrumbs, Empty } from "../components/Layout";
 import ProductEditor from "../components/ProductEditor";
 import StockEditor from "../components/StockEditor";
-import { categories, date, money, statuses } from "../format";
+import { money } from "../format";
 import { useStore } from "../state/StoreProvider";
-import { assetUrl } from "../assets";
+import {
+  AdminOrders,
+  CustomerList,
+  InventoryList,
+} from "../components/AdminPanels";
+import { Link } from "react-router-dom";
 
 export default function Admin() {
   const { shop, user, authLoading, refresh, notify } = useStore();
@@ -88,6 +93,25 @@ export default function Admin() {
       setBusy(false);
     }
   };
+  const query = search.trim().toLowerCase();
+  const filteredProducts =
+    data?.products.filter((p) =>
+      `${p.name} ${p.brand}`.toLowerCase().includes(query),
+    ) || [];
+  const filteredOrders =
+    data?.orders.filter((o) =>
+      `${o.id} ${o.name}`.toLowerCase().includes(query),
+    ) || [];
+  const filteredCustomers =
+    data?.customers.filter((c) =>
+      `${c.name} ${c.email}`.toLowerCase().includes(query),
+    ) || [];
+  const resultCount =
+    tab === "products"
+      ? filteredProducts.length
+      : tab === "orders"
+        ? filteredOrders.length
+        : filteredCustomers.length;
   return (
     <div className="container page-content admin-page">
       <Breadcrumbs
@@ -98,10 +122,13 @@ export default function Admin() {
       />
       <div className="page-heading">
         <div>
-          <span className="eyebrow">ЗА КУЛИСАМИ STEP</span>
-          <h1>Магазин под контролем</h1>
-          <p>Каталог, заказы и люди, которые выбирают нас.</p>
+          <span className="eyebrow">STEP / WORKSPACE</span>
+          <h1>Управление магазином</h1>
+          <p>Коллекция, заказы и покупатели — в одном месте.</p>
         </div>
+        <Link to="/" className="workspace-store-link">
+          Открыть витрину <Icon name="diagonal" size={18} />
+        </Link>
         <span className="admin-role">
           <Icon name="shield" size={16} />
           Администратор
@@ -149,220 +176,100 @@ export default function Admin() {
               <Icon name="user" />
             </div>
           </div>
-          <div className="admin-toolbar">
-            <div className="tabs">
-              {[
-                ["products", "Товары"],
-                ["orders", "Заказы"],
-                ["customers", "Покупатели"],
-              ].map(([id, label]) => (
-                <button
-                  key={id}
-                  className={tab === id ? "active" : ""}
-                  onClick={() => {
-                    setTab(id);
-                    setSearch("");
-                  }}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-            {tab === "products" && (
-              <button className="button" onClick={() => setEditor("new")}>
-                <Icon name="plus" size={18} />
-                Добавить товар
-              </button>
-            )}
-          </div>
-          <div className="admin-search">
-            <Icon name="search" size={18} />
-            <input
-              aria-label="Поиск в админке"
-              placeholder={
-                tab === "products"
-                  ? "Поиск по названию или бренду"
-                  : tab === "orders"
-                    ? "Номер заказа или имя покупателя"
-                    : "Имя или email"
-              }
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-          </div>
-          {tab === "products" ? (
-            <div className="table-wrap">
-              <table className="admin-table">
-                <thead>
-                  <tr>
-                    <th>Товар</th>
-                    <th>Категория</th>
-                    <th>Цена</th>
-                    <th>Остаток</th>
-                    <th>Статус</th>
-                    <th>
-                      <span className="sr-only">Действия</span>
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {data.products
-                    .filter((p) =>
-                      `${p.name} ${p.brand}`
-                        .toLowerCase()
-                        .includes(search.toLowerCase()),
-                    )
-                    .map((p) => (
-                      <tr key={p.id}>
-                        <td>
-                          <div className="admin-product">
-                            <img src={assetUrl(p.images[0])} alt="" />
-                            <span>
-                              <strong>{p.name}</strong>
-                              <small>{p.brand}</small>
-                            </span>
-                          </div>
-                        </td>
-                        <td>{categories[p.category]}</td>
-                        <td>{money(p.price)}</td>
-                        <td>
-                          {Object.values(p.stock).reduce(
-                            (sum, n) => sum + n,
-                            0,
-                          )}{" "}
-                          шт.
-                        </td>
-                        <td>
-                          <span
-                            className={`status ${p.active ? "status-confirmed" : "status-cancelled"}`}
-                          >
-                            {p.active ? "В продаже" : "Скрыт"}
-                          </span>
-                        </td>
-                        <td>
-                          <div className="table-actions">
-                            <button
-                              className="button button-light"
-                              aria-label={`Остатки ${p.name}`}
-                              onClick={() => setStockEditor(p)}
-                            >
-                              Остатки
-                            </button>
-                            <button
-                              className="icon-button"
-                              aria-label={`Редактировать ${p.name}`}
-                              onClick={() => setEditor(p)}
-                            >
-                              <Icon name="edit" size={18} />
-                            </button>
-                            {p.active && (
-                              <button
-                                disabled={busy}
-                                className="icon-button"
-                                aria-label={`Скрыть ${p.name}`}
-                                onClick={() => archive(p)}
-                              >
-                                <Icon name="trash" size={18} />
-                              </button>
-                            )}
-                          </div>
-                        </td>
-                      </tr>
-                    ))}
-                </tbody>
-              </table>
-            </div>
-          ) : tab === "orders" ? (
-            <div className="admin-orders">
-              {data.orders
-                .filter((o) =>
-                  `${o.id} ${o.name}`
-                    .toLowerCase()
-                    .includes(search.toLowerCase()),
-                )
-                .map((order) => (
-                  <article className="order-card" key={order.id}>
-                    <div className="order-card-heading">
-                      <div>
-                        <strong>{order.id}</strong>
-                        <span>
-                          {date(order.createdAt)} · {order.name} · {order.phone}
-                        </span>
-                      </div>
-                      <select
-                        aria-label={`Статус ${order.id}`}
-                        disabled={busy}
-                        value={order.status}
-                        onChange={(e) =>
-                          changeStatus(order.id, e.target.value as OrderStatus)
-                        }
-                      >
-                        {Object.entries(statuses).map(([id, label]) => (
-                          <option key={id} value={id}>
-                            {label}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                    <p>
-                      {order.items
-                        .map((i) => `${i.name} / ${i.size} × ${i.quantity}`)
-                        .join(", ")}
-                    </p>
-                    <p className="muted">{order.address}</p>
-                    {order.comment && <p>Комментарий: {order.comment}</p>}
-                    <div className="order-card-bottom">
-                      <span>
-                        Оплата при получении{" "}
-                        <strong>{money(order.total)}</strong>
-                      </span>
-                      <span className={`status status-${order.status}`}>
-                        {statuses[order.status]}
-                      </span>
-                    </div>
-                  </article>
+          <section className="workspace-panel">
+            <div className="admin-toolbar">
+              <div className="workspace-tabs" aria-label="Разделы управления">
+                {[
+                  ["products", "Товары"],
+                  ["orders", "Заказы"],
+                  ["customers", "Покупатели"],
+                ].map(([id, label]) => (
+                  <button
+                    key={id}
+                    className={tab === id ? "active" : ""}
+                    aria-pressed={tab === id}
+                    onClick={() => {
+                      setTab(id);
+                      setSearch("");
+                    }}
+                  >
+                    {label}
+                  </button>
                 ))}
-              {!data.orders.length && (
-                <div className="empty-state">
-                  <Icon name="bag" size={36} />
-                  <h2>Новые заказы появятся здесь</h2>
+              </div>
+              {tab === "products" && (
+                <button className="button" onClick={() => setEditor("new")}>
+                  <Icon name="plus" size={18} />
+                  Добавить товар
+                </button>
+              )}
+            </div>
+            <div className="workspace-search-row">
+              <div className="admin-search">
+                <Icon name="search" size={18} />
+                <input
+                  aria-label="Поиск в админке"
+                  placeholder={
+                    tab === "products"
+                      ? "Поиск по названию или бренду"
+                      : tab === "orders"
+                        ? "Номер заказа или имя покупателя"
+                        : "Имя или email"
+                  }
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                />
+              </div>
+              <span className="workspace-result-count" role="status">
+                Найдено: {resultCount}
+              </span>
+            </div>
+            <div className="workspace-results" key={tab}>
+              {resultCount ? (
+                tab === "products" ? (
+                  <InventoryList
+                    products={filteredProducts}
+                    busy={busy}
+                    edit={setEditor}
+                    stock={setStockEditor}
+                    archive={archive}
+                  />
+                ) : tab === "orders" ? (
+                  <AdminOrders
+                    orders={filteredOrders}
+                    busy={busy}
+                    changeStatus={changeStatus}
+                  />
+                ) : (
+                  <CustomerList customers={filteredCustomers} />
+                )
+              ) : (
+                <div className="workspace-empty">
+                  <Icon name={tab === "orders" ? "bag" : "search"} size={32} />
+                  <h2>
+                    {search
+                      ? "Ничего не найдено"
+                      : tab === "orders"
+                        ? "Заказы появятся здесь"
+                        : "Пока ничего нет"}
+                  </h2>
+                  <p>
+                    {search
+                      ? "Попробуй другое название или сбрось поиск."
+                      : "Здесь будет всё необходимое для работы с магазином."}
+                  </p>
+                  {search && (
+                    <button
+                      className="button button-light"
+                      onClick={() => setSearch("")}
+                    >
+                      Сбросить поиск
+                    </button>
+                  )}
                 </div>
               )}
             </div>
-          ) : (
-            <div className="table-wrap">
-              <table className="admin-table">
-                <thead>
-                  <tr>
-                    <th>Имя</th>
-                    <th>Email</th>
-                    <th>Телефон</th>
-                    <th>Дата регистрации</th>
-                    <th>Роль</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {data.customers
-                    .filter((c) =>
-                      `${c.name} ${c.email}`
-                        .toLowerCase()
-                        .includes(search.toLowerCase()),
-                    )
-                    .map((c) => (
-                      <tr key={c.id}>
-                        <td>{c.name}</td>
-                        <td>{c.email}</td>
-                        <td>{c.phone || "—"}</td>
-                        <td>{date(c.createdAt)}</td>
-                        <td>
-                          {c.role === "admin" ? "Администратор" : "Покупатель"}
-                        </td>
-                      </tr>
-                    ))}
-                </tbody>
-              </table>
-            </div>
-          )}
+          </section>
         </>
       ) : (
         !error && <p className="loading-text">Загружаем магазин…</p>

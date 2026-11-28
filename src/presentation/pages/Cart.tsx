@@ -1,4 +1,4 @@
-import React, { FormEvent, useRef, useState } from "react";
+import React, { FormEvent, useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { errorText } from "../../application/errors";
 import { Order } from "../../domain/models";
@@ -105,26 +105,33 @@ export function CartDrawer() {
     0,
   );
   return (
-    <Modal title="Корзина" drawer onClose={() => setCartOpen(false)}>
+    <Modal
+      title="Корзина"
+      drawer
+      className="cart-drawer"
+      onClose={() => setCartOpen(false)}
+    >
       <div className="drawer-heading">
-        <span className="eyebrow">ПОЧТИ ТВОЁ</span>
+        <span className="eyebrow">SHOPPING BAG</span>
         <h2>
           Корзина <span>{cart.reduce((sum, l) => sum + l.quantity, 0)}</span>
         </h2>
       </div>
       {cart.length ? (
         <>
-          <div className="delivery-progress">
-            <p>
-              {subtotal >= 10000
-                ? "Твоя доставка — за наш счёт"
-                : `Ещё ${money(10000 - subtotal)} до бесплатной доставки`}
-            </p>
-            <div>
-              <span style={{ width: `${Math.min(subtotal / 100, 100)}%` }} />
+          <div className="drawer-content">
+            <div className="delivery-progress">
+              <p>
+                {subtotal >= 10000
+                  ? "Твоя доставка — за наш счёт"
+                  : `Ещё ${money(10000 - subtotal)} до бесплатной доставки`}
+              </p>
+              <div>
+                <span style={{ width: `${Math.min(subtotal / 100, 100)}%` }} />
+              </div>
             </div>
+            <CartItems compact />
           </div>
-          <CartItems compact />
           <div className="drawer-summary">
             <div>
               <span>Товары на сумму</span>
@@ -174,6 +181,13 @@ export default function Cart() {
   const [busy, setBusy] = useState(false);
   const [order, setOrder] = useState<Order | null>(null);
   const requestId = useRef("");
+  const successHeading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (order) {
+      successHeading.current?.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+    }
+  }, [order]);
   const navigate = useNavigate();
   const subtotal = cart.reduce(
     (sum, line) =>
@@ -230,7 +244,9 @@ export default function Cart() {
             <Icon name="check" size={40} />
           </div>
           <span className="eyebrow">ЗАКАЗ ПРИНЯТ</span>
-          <h1>{shop.preview ? "Демо-заказ готов!" : "Заказ оформлен!"}</h1>
+          <h1 ref={successHeading} tabIndex={-1}>
+            {shop.preview ? "Демо-заказ готов!" : "Заказ оформлен!"}
+          </h1>
           <p>
             {shop.preview
               ? "Ты прошёл весь путь покупки. Это учебный заказ — оплаты и доставки не будет."
@@ -274,7 +290,12 @@ export default function Cart() {
       <div className="page-heading">
         <div>
           <span className="eyebrow">SHOPPING BAG</span>
-          <h1>Корзина</h1>
+          <h1>
+            Твоя корзина
+            <span className="heading-count">
+              {cart.reduce((sum, line) => sum + line.quantity, 0)}
+            </span>
+          </h1>
         </div>
         <Link to="/catalog" className="text-link">
           Продолжить покупки <Icon name="arrow" size={18} />
@@ -286,13 +307,19 @@ export default function Cart() {
         </Empty>
       ) : (
         <form onSubmit={submit} className="checkout-layout">
-          <div>
-            <CartItems />
+          <div className="checkout-main">
+            <section className="checkout-bag">
+              <div className="panel-heading">
+                <span className="eyebrow">01 / ТВОЙ ВЫБОР</span>
+                <Icon name="bag" size={20} />
+              </div>
+              <CartItems />
+            </section>
             {!user ? (
               <div className="checkout-signin">
                 <Icon name="user" size={30} />
                 <div>
-                  <h2>Давай сохраним твой заказ</h2>
+                  <h2>Продолжить с аккаунтом</h2>
                   <p>Войди или создай аккаунт, чтобы продолжить.</p>
                 </div>
                 <button
@@ -305,103 +332,109 @@ export default function Cart() {
               </div>
             ) : (
               <div className="checkout-fields" key={user.id}>
-                <h2>
-                  <span>01</span> Как с тобой связаться
-                </h2>
-                <div className="form-grid">
+                <section className="checkout-section">
+                  <h2>
+                    <span>02</span> Получатель
+                  </h2>
+                  <div className="form-grid">
+                    <label className="field">
+                      Имя получателя
+                      <input
+                        name="name"
+                        autoComplete="name"
+                        defaultValue={user.name}
+                        required
+                        minLength={2}
+                        maxLength={80}
+                      />
+                    </label>
+                    <label className="field">
+                      Телефон
+                      <input
+                        name="phone"
+                        type="tel"
+                        autoComplete="tel"
+                        defaultValue={user.phone}
+                        placeholder="+7 999 123-45-67"
+                        pattern="\+?[0-9\s()\-]{10,25}"
+                        required
+                        maxLength={25}
+                      />
+                    </label>
+                  </div>
+                </section>
+                <section className="checkout-section">
+                  <h2>
+                    <span>03</span> Доставка
+                  </h2>
+                  <div className="delivery-options">
+                    <label className={delivery === "courier" ? "selected" : ""}>
+                      <input
+                        type="radio"
+                        name="delivery"
+                        checked={delivery === "courier"}
+                        onChange={() => setDelivery("courier")}
+                      />
+                      <Icon name="truck" />
+                      <span>
+                        <strong>Курьером</strong>
+                        <small>По указанному адресу</small>
+                      </span>
+                      <b>{subtotal >= 10000 ? "Бесплатно" : "490 ₽"}</b>
+                    </label>
+                    <label className={delivery === "pickup" ? "selected" : ""}>
+                      <input
+                        type="radio"
+                        name="delivery"
+                        checked={delivery === "pickup"}
+                        onChange={() => setDelivery("pickup")}
+                      />
+                      <Icon name="pin" />
+                      <span>
+                        <strong>Самовывоз</strong>
+                        <small>Место согласует менеджер</small>
+                      </span>
+                      <b>Бесплатно</b>
+                    </label>
+                  </div>
+                  {delivery === "courier" && (
+                    <label className="field">
+                      Адрес доставки
+                      <input
+                        name="address"
+                        autoComplete="street-address"
+                        defaultValue={user.address}
+                        required
+                        minLength={10}
+                        maxLength={300}
+                        placeholder="Город, улица, дом, квартира"
+                      />
+                    </label>
+                  )}
                   <label className="field">
-                    Имя получателя
-                    <input
-                      name="name"
-                      autoComplete="name"
-                      defaultValue={user.name}
-                      required
-                      minLength={2}
-                      maxLength={80}
+                    Комментарий к заказу{" "}
+                    <span className="muted">необязательно</span>
+                    <textarea
+                      name="comment"
+                      rows={3}
+                      maxLength={500}
+                      placeholder="Например, как найти подъезд"
                     />
                   </label>
-                  <label className="field">
-                    Телефон
-                    <input
-                      name="phone"
-                      type="tel"
-                      autoComplete="tel"
-                      defaultValue={user.phone}
-                      placeholder="+7 999 123-45-67"
-                      pattern="\+?[0-9\s()\-]{10,25}"
-                      required
-                      maxLength={25}
-                    />
-                  </label>
-                </div>
-                <h2>
-                  <span>02</span> Как получить
-                </h2>
-                <div className="delivery-options">
-                  <label className={delivery === "courier" ? "selected" : ""}>
-                    <input
-                      type="radio"
-                      name="delivery"
-                      checked={delivery === "courier"}
-                      onChange={() => setDelivery("courier")}
-                    />
-                    <Icon name="truck" />
-                    <span>
-                      <strong>Курьером</strong>
-                      <small>По указанному адресу</small>
-                    </span>
-                    <b>{subtotal >= 10000 ? "Бесплатно" : "490 ₽"}</b>
-                  </label>
-                  <label className={delivery === "pickup" ? "selected" : ""}>
-                    <input
-                      type="radio"
-                      name="delivery"
-                      checked={delivery === "pickup"}
-                      onChange={() => setDelivery("pickup")}
-                    />
-                    <Icon name="pin" />
-                    <span>
-                      <strong>Самовывоз</strong>
-                      <small>Место согласует менеджер</small>
-                    </span>
-                    <b>Бесплатно</b>
-                  </label>
-                </div>
-                {delivery === "courier" && (
-                  <label className="field">
-                    Адрес доставки
-                    <input
-                      name="address"
-                      autoComplete="street-address"
-                      defaultValue={user.address}
-                      required
-                      minLength={10}
-                      maxLength={300}
-                      placeholder="Город, улица, дом, квартира"
-                    />
-                  </label>
-                )}
-                <label className="field">
-                  Комментарий к заказу{" "}
-                  <span className="muted">необязательно</span>
-                  <textarea
-                    name="comment"
-                    rows={3}
-                    maxLength={500}
-                    placeholder="Например, как найти подъезд"
-                  />
-                </label>
-                <h2>
-                  <span>03</span> Оплата при получении
-                </h2>
-                <p className="muted">
-                  Оплатишь заказ после получения. Онлайн-списания сейчас нет.
-                </p>
+                </section>
+                <section className="checkout-section payment-section">
+                  <Icon name="shield" size={24} />
+                  <h2>Оплата при получении</h2>
+                  <p className="muted">
+                    Оплата при получении заказа. Без онлайн-списания.
+                  </p>
+                </section>{" "}
               </div>
             )}
           </div>
           <aside className="order-summary">
-            <h2>Твой заказ</h2>
+            <span className="eyebrow">ORDER SUMMARY</span>
+            <h2>Всё готово?</h2>
             <div>
               <span>
                 Товары ({cart.reduce((sum, l) => sum + l.quantity, 0)})
@@ -419,7 +452,9 @@ export default function Cart() {
             )}
             <div className="summary-total">
               <span>Итого</span>
-              <strong>{money(subtotal + deliveryCost)}</strong>
+              <strong key={subtotal + deliveryCost} className="total-value">
+                {money(subtotal + deliveryCost)}
+              </strong>
             </div>
             {error && (
               <div className="form-error" role="alert">

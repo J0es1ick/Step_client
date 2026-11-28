@@ -10,8 +10,11 @@ const revealSelector = [
   ".product-card",
   ".shopping-guide",
   ".product-gallery",
-  ".product-info",
   ".account-welcome",
+  ".checkout-bag",
+  ".checkout-section",
+  ".inventory-row",
+  ".customer-card",
   ".account-panel",
   ".admin-stats > div",
   ".info-body",
@@ -96,8 +99,15 @@ export function useShopMotion() {
     const focus = (event: FocusEvent) => {
       // Keyboard navigation and anchor jumps must never land on invisible controls.
       let element = event.target instanceof Element ? event.target : null;
+      const keyboardFocus = element?.matches(":focus-visible");
       while (element) {
-        if (element instanceof HTMLElement && element.dataset.motion) {
+        if (
+          element instanceof HTMLElement &&
+          (element.dataset.motion === "pending" ||
+            (element.dataset.motion === "shown" && keyboardFocus))
+        ) {
+          // Let pointer-triggered reveals finish so controls do not move between
+          // pointerdown and click, which can otherwise swallow the first action.
           element.dataset.motion = "done";
           revealObserver.unobserve(element);
         }

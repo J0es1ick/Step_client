@@ -155,18 +155,6 @@ body:has(.demo-banner) {
   padding: 0;
   background: none;
 }
-.product-title-block {
-  padding-bottom: 15px;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 20px;
-}
-.product-title-block .eyebrow {
-  color: #92939a;
-  font-size: 9px;
-}
-.product-title-block .detail-price {
-  margin-bottom: 0;
-}
 .size-guide {
   max-width: 100%;
   overflow-x: auto;
@@ -305,8 +293,5 @@ body:has(.demo-banner) {
   }
   .footer-legal > span:nth-child(2) {
     display: none;
-  }
-  .product-title-block {
-    margin-bottom: 18px;
   }
 }
