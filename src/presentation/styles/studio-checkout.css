@@ -72,12 +72,13 @@
   width: 100%;
   height: 100%;
   padding: 6px;
+  transition: transform 0.65s var(--ease-out);
 }
-.cart-item-artwork .orbit-sprite img {
-  max-width: none;
-  width: 300%;
-  height: 200%;
-  object-fit: fill;
+.cart-item-image:is(:hover, :focus-visible) .cart-item-artwork {
+  transform: rotate(-5deg) scale(1.09);
+}
+.cart-item-artwork .orbit-cutout {
+  filter: drop-shadow(0 6px 5px #1a1d1817);
 }
 .cart-item-info {
   min-width: 0;
@@ -204,6 +205,9 @@
 .delivery-options label:has(input:focus-visible) {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+.delivery-options label.selected > svg {
+  animation: size-confirm 0.45s var(--ease-out);
 }
 .delivery-options label.selected {
   border-color: var(--ink);
@@ -350,6 +354,11 @@
   margin-top: 6px;
 }
 .drawer-heading h2 > span {
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+  letter-spacing: 0;
+  font-weight: 650;
   background: #eeeef1;
   color: var(--muted);
   font-size: 12px;
@@ -364,9 +373,16 @@
   overscroll-behavior: contain;
   padding-right: 4px;
 }
+@keyframes fill-track {
+  from {
+    transform: scaleX(0);
+  }
+}
 .delivery-progress {
-  margin: 0 0 12px;
-  font-size: 11px;
+  background: var(--soft);
+  border-radius: 16px;
+  margin: 0 0 10px;
+  font-size: 12px;
   color: var(--muted);
 }
 .delivery-progress > div {
@@ -377,6 +393,10 @@
   margin-top: 12px;
 }
 .delivery-progress > div > span {
+  display: block;
+  height: 100%;
+  animation: fill-track 0.9s var(--ease-out);
+  transform-origin: left;
   background: var(--accent);
   transition: width 0.65s var(--ease-out);
 }

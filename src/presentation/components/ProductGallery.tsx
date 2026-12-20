@@ -4,28 +4,26 @@ import { assetUrl } from "../assets";
 
 import { wrapIndex } from "../hooks/useOrbitSpring";
 import Icon from "./Icon";
-import { hasProductArtwork, OrbitArtwork } from "./ProductArtwork";
+import { TrackArtwork } from "./ShowroomArt";
+import {
+  artworkSheet,
+  hasProductArtwork,
+  OrbitArtwork,
+} from "./ProductArtwork";
 
 // The original demo gets its locally created editorial views. Merchant-provided
 // galleries always take precedence, including a replaced cover photograph.
 export function productPhotos(product: Product) {
-  if (
-    product.id === "sage-runner" &&
-    product.images.length === 1 &&
-    product.images[0] === "/media/step-hero.png"
-  ) {
+  if (hasProductArtwork(product) && product.id === "sage-runner") {
     return [
+      "/media/step-runner.png",
       "/media/step-floating.png",
       "/media/step-hero.png",
       "/media/step-top-view.png",
     ];
   }
-  if (
-    hasProductArtwork(product) &&
-    product.id !== "sage-runner" &&
-    product.images.length === 1
-  )
-    return ["/media/step-orbit-collection.png", ...product.images];
+  if (hasProductArtwork(product))
+    return [artworkSheet(product), artworkSheet(product, true)];
   return product.images.length
     ? product.images
     : ["/media/product-placeholder.svg"];
@@ -33,6 +31,7 @@ export function productPhotos(product: Product) {
 
 export default function ProductGallery({ product }: { product: Product }) {
   const photos = productPhotos(product);
+  const sprite = hasProductArtwork(product) && product.id !== "sage-runner";
   const [active, setActive] = useState(0);
   const [direction, setDirection] = useState(1);
   const [zoomed, setZoomed] = useState(false);
@@ -60,25 +59,30 @@ export default function ProductGallery({ product }: { product: Product }) {
     <div
       className="product-gallery"
       role="region"
+      onKeyDown={(event) => {
+        if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+          event.preventDefault();
+          select(active + (event.key === "ArrowRight" ? 1 : -1));
+        }
+        if (event.key === "Escape" && zoomed) {
+          event.preventDefault();
+          event.stopPropagation();
+          setZoomed(false);
+        }
+      }}
       aria-label={`Фотографии ${product.name}`}
     >
       <div
         className={`product-stage ${zoomed ? "is-zoomed" : ""}`}
         style={{ "--gallery-direction": direction } as React.CSSProperties}
-        onKeyDown={(event) => {
-          if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
-            event.preventDefault();
-            select(active + (event.key === "ArrowRight" ? 1 : -1));
-          }
-          if (event.key === "Escape" && zoomed) {
-            event.stopPropagation();
-            setZoomed(false);
-          }
-        }}
       >
-        <span className="gallery-wordmark" aria-hidden="true">
-          STEP.
-        </span>
+        {hasProductArtwork(product) && (
+          <div
+            className={`gallery-track ${active === 0 && !zoomed ? "track-visible" : ""}`}
+          >
+            <TrackArtwork />
+          </div>
+        )}
         <button
           className="gallery-main"
           aria-label={zoomed ? "Уменьшить фотографию" : "Увеличить фотографию"}
@@ -148,7 +152,7 @@ export default function ProductGallery({ product }: { product: Product }) {
               className={`gallery-slide ${active === index ? "is-current" : ""}`}
               aria-hidden={active !== index}
             >
-              {src === "/media/step-orbit-collection.png" ? (
+              {sprite ? (
                 <span
                   className="gallery-artwork"
                   role="img"
@@ -163,11 +167,11 @@ export default function ProductGallery({ product }: { product: Product }) {
                       zoomed && active === index ? "scale(1.85)" : "scale(1)",
                   }}
                 >
-                  <OrbitArtwork product={product} />
+                  <OrbitArtwork product={product} alternate={index === 1} />
                 </span>
               ) : (
                 <img
-                  className={`gallery-photo ${src === "/media/step-floating.png" ? "gallery-cutout" : ""}`}
+                  className={`gallery-photo ${src === "/media/step-floating.png" || src === "/media/step-runner.png" ? "gallery-cutout" : ""}`}
                   src={assetUrl(src)}
                   alt={
                     active === index
@@ -188,7 +192,7 @@ export default function ProductGallery({ product }: { product: Product }) {
           ))}
         </button>
         <div className="gallery-topline">
-          <span className="gallery-edition">PRODUCT / DETAIL</span>
+          <span className="gallery-edition">{product.brand}</span>
           {product.badge && (
             <span className="gallery-badge">{product.badge}</span>
           )}
@@ -224,8 +228,8 @@ export default function ProductGallery({ product }: { product: Product }) {
           </div>
         )}
       </div>
-      <div className="gallery-rail">
-        {photos.length > 1 && (
+      {photos.length > 1 && (
+        <div className="gallery-rail">
           <div className="gallery-thumbnails" aria-label="Выбрать фотографию">
             {photos.map((src, index) => (
               <button
@@ -235,9 +239,9 @@ export default function ProductGallery({ product }: { product: Product }) {
                 aria-pressed={active === index}
                 onClick={() => select(index)}
               >
-                {src === "/media/step-orbit-collection.png" ? (
+                {sprite ? (
                   <span className="thumbnail-artwork" aria-hidden="true">
-                    <OrbitArtwork product={product} />
+                    <OrbitArtwork product={product} alternate={index === 1} />
                   </span>
                 ) : (
                   <img
@@ -250,13 +254,8 @@ export default function ProductGallery({ product }: { product: Product }) {
               </button>
             ))}
           </div>
-        )}
-        <span className="gallery-footnote">
-          ФОРМА И ФАКТУРА.
-          <br />
-          РАССМОТРИ БЛИЖЕ.
-        </span>
-      </div>
+        </div>
+      )}
     </div>
   );
 }

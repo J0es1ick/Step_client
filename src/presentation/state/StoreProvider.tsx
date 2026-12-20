@@ -118,7 +118,6 @@ export function StoreProvider({
     try {
       const next = addCartLine(cart, product, size);
       setCart(next);
-      notify(product.name + " — в корзине");
       return true;
     } catch (error) {
       notify(errorText(error));

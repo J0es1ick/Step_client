@@ -1,3 +1,4 @@
+import { TrackArtwork } from "../components/ShowroomArt";
 import React, { FormEvent, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { errorText } from "../../application/errors";
@@ -95,10 +96,13 @@ export default function Account() {
     <div className="container page-content account-page">
       <Breadcrumbs items={[{ label: "Личный кабинет" }]} />
       <div className="account-welcome">
+        <div className="account-track" aria-hidden="true">
+          <TrackArtwork />
+        </div>
         <div className="profile-identity">
           <div className="avatar">{user.name.slice(0, 1).toUpperCase()}</div>
           <div>
-            <span className="eyebrow">MY STEP / ЛИЧНЫЙ КАБИНЕТ</span>
+            <span className="eyebrow">Личный кабинет</span>
             <h1>Привет, {user.name.split(" ")[0]}</h1>
             <p>{user.email}</p>
           </div>
@@ -193,7 +197,6 @@ export default function Account() {
             <>
               <div className="panel-heading">
                 <div>
-                  <span className="eyebrow">ORDER HISTORY</span>
                   <h2>Мои заказы</h2>
                 </div>
                 <Icon name="box" size={24} />
@@ -270,7 +273,6 @@ export default function Account() {
             <>
               <div className="panel-heading">
                 <div>
-                  <span className="eyebrow">PERSONAL DETAILS</span>
                   <h2>Личные данные</h2>
                 </div>
                 <Icon name="user" size={24} />

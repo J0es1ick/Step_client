@@ -91,13 +91,31 @@
   padding: 14px 0;
   cursor: pointer;
 }
+.account-track {
+  position: absolute;
+  inset: -25% 7% -40% 24%;
+  z-index: -1;
+  pointer-events: none;
+  color: var(--signal);
+  opacity: 0.62;
+  mask-image: linear-gradient(90deg, transparent 15%, black 68%, transparent);
+}
+@media (max-width: 760px) {
+  .account-track {
+    inset: -22% -15% -40% 14%;
+    opacity: 0.27;
+  }
+}
 .account-welcome {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  background: #27282c;
+  background: var(--ink);
   color: white;
   border-radius: 30px;
   padding: 34px;
@@ -119,14 +137,14 @@
   height: 68px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: #3b3c42;
-  color: #ffd4c6;
+  background: var(--signal);
+  color: var(--ink);
   font-size: 26px;
   font-weight: 500;
 }
 .account-welcome .eyebrow {
   font-size: 8px;
-  color: #a5a6b0;
+  color: #dedfdc;
 }
 .account-welcome h1 {
   font-size: 36px;
@@ -172,6 +190,9 @@
   border: 0;
 }
 .account-overview strong {
+  transition:
+    color 0.35s,
+    translate 0.5s var(--ease-out);
   font-size: 28px;
   font-weight: 500;
   line-height: 1.2;
@@ -185,6 +206,7 @@
 }
 .account-overview a:hover strong {
   color: #ffab95;
+  translate: 0 -3px;
 }
 .account-layout {
   display: grid;
@@ -224,7 +246,7 @@
   font-size: 10px;
 }
 .account-nav > button.active {
-  background: #27282c;
+  background: var(--ink);
   color: white;
 }
 .account-nav > a:hover,
@@ -236,7 +258,7 @@
   margin: 12px 0 0;
   border-top: 1px solid var(--line);
   border-radius: 0 0 15px 15px;
-  color: #9899a1;
+  color: var(--muted);
 }
 .account-panel {
   background: white;
@@ -465,14 +487,20 @@
   gap: 18px;
   min-width: 0;
 }
+.admin-stats > div:first-child span {
+  color: #d5d5d2;
+}
+.admin-stats > div:first-child svg {
+  color: var(--signal);
+}
 .admin-stats > div:first-child {
-  background: #27282c;
+  background: var(--ink);
   color: white;
   border-color: transparent;
 }
 .admin-stats span {
   font-size: 10px;
-  color: #92939d;
+  color: var(--muted);
   padding-right: 20px;
 }
 .admin-stats strong {
@@ -512,16 +540,20 @@
   border-radius: 30px;
   background: #f0f0f3;
 }
+.workspace-tabs button.active,
+.account-nav button.active > svg {
+  animation: size-confirm 0.48s var(--ease-out);
+}
 .workspace-tabs button {
   padding: 11px 19px;
   border-radius: 25px;
   background: transparent;
-  color: #8a8b94;
+  color: var(--muted);
   font-size: 12px;
 }
 .workspace-tabs button.active {
-  background: white;
-  color: var(--ink);
+  background: var(--ink);
+  color: white;
   box-shadow: 0 3px 9px #20212409;
 }
 .admin-toolbar > .button {

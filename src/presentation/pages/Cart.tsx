@@ -78,7 +78,9 @@ export function CartItems({ compact = false }: { compact?: boolean }) {
               )}
             </div>
             <div className="cart-item-end">
-              <strong>{p ? money(p.price * line.quantity) : "—"}</strong>
+              <strong key={line.quantity} className="total-value">
+                {p ? money(p.price * line.quantity) : "—"}
+              </strong>
               <button
                 type="button"
                 className="icon-button"
@@ -112,7 +114,6 @@ export function CartDrawer() {
       onClose={() => setCartOpen(false)}
     >
       <div className="drawer-heading">
-        <span className="eyebrow">SHOPPING BAG</span>
         <h2>
           Корзина <span>{cart.reduce((sum, l) => sum + l.quantity, 0)}</span>
         </h2>
@@ -135,7 +136,9 @@ export function CartDrawer() {
           <div className="drawer-summary">
             <div>
               <span>Товары на сумму</span>
-              <strong>{money(subtotal)}</strong>
+              <strong key={subtotal} className="total-value" aria-live="polite">
+                {money(subtotal)}
+              </strong>
             </div>
             <p>Доставку рассчитаем на следующем шаге.</p>
             <Link
@@ -289,10 +292,12 @@ export default function Cart() {
       <Breadcrumbs items={[{ label: "Корзина" }]} />
       <div className="page-heading">
         <div>
-          <span className="eyebrow">SHOPPING BAG</span>
           <h1>
             Твоя корзина
-            <span className="heading-count">
+            <span
+              key={cart.reduce((sum, line) => sum + line.quantity, 0)}
+              className="heading-count"
+            >
               {cart.reduce((sum, line) => sum + line.quantity, 0)}
             </span>
           </h1>
@@ -433,7 +438,7 @@ export default function Cart() {
             )}
           </div>
           <aside className="order-summary">
-            <span className="eyebrow">ORDER SUMMARY</span>
+            <span className="eyebrow">Итого</span>
             <h2>Всё готово?</h2>
             <div>
               <span>

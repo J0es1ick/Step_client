@@ -122,7 +122,7 @@ export default function Admin() {
       />
       <div className="page-heading">
         <div>
-          <span className="eyebrow">STEP / WORKSPACE</span>
+          <span className="eyebrow">Команда STEP</span>
           <h1>Управление магазином</h1>
           <p>Коллекция, заказы и покупатели — в одном месте.</p>
         </div>

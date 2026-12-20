@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router-dom";
 import { filterProducts } from "../application/filter-products";
 import { validCart } from "../domain/cart";
 import { Product } from "../domain/models";
+import { seedProducts } from "../infrastructure/demo/catalog";
 import { HttpShopGateway } from "../infrastructure/http/http-shop-gateway";
 import { BrowserPreferences } from "../infrastructure/storage/browser-preferences";
 import { ProductDetails } from "./pages/Product";
@@ -13,6 +14,8 @@ import ProductGallery, { productPhotos } from "./components/ProductGallery";
 import Showcase, { OrbitCollection } from "./components/Showcase";
 import { advanceOrbitMotion, OrbitMotion } from "./hooks/useOrbitSpring";
 import Admin from "./pages/Admin";
+import Catalog from "./pages/Catalog";
+import StoreSearch from "./components/StoreSearch";
 
 const product: Product = {
   id: "test",
@@ -261,6 +264,15 @@ test("orbit navigation wraps and keeps title, price, product link and preview in
       />
     </MemoryRouter>,
   );
+  fireEvent.click(
+    screen.getByRole("button", { name: "Перейти к Essential Tee" }),
+  );
+  expect(
+    screen.getByRole("button", { name: "Перейти к Essential Tee" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  fireEvent.click(
+    screen.getByRole("button", { name: "Перейти к Test Runner" }),
+  );
   const next = screen.getByRole("button", { name: "Следующий товар" });
   fireEvent.click(next);
   expect(
@@ -340,4 +352,83 @@ test("switching orbit categories replaces the objects and handles an empty or si
   expect(
     screen.getByRole("heading", { name: "Test Runner" }),
   ).toBeInTheDocument();
+});
+
+test("search suggests relevant products and clears an empty result", async () => {
+  render(<StoreSearch close={jest.fn()} menu={false} />, { wrapper });
+  const query = screen.getByRole("textbox", { name: "Поиск по каталогу" });
+  expect(query).toHaveFocus();
+  fireEvent.change(query, { target: { value: "tee" } });
+  expect(
+    await screen.findByRole("link", { name: /Essential Tee/ }),
+  ).toHaveAttribute("href", "/product/tee");
+  expect(
+    screen.queryByRole("link", { name: /Test Runner/ }),
+  ).not.toBeInTheDocument();
+  fireEvent.change(query, { target: { value: "no matches" } });
+  expect(screen.getByRole("status")).toHaveTextContent("Ничего не найдено");
+  fireEvent.click(screen.getByRole("button", { name: "Очистить запрос" }));
+  expect(query).toHaveValue("");
+  expect(screen.getByRole("link", { name: /Test Runner/ })).toBeInTheDocument();
+});
+
+test("mobile filters count matches before applying changes to the grid", async () => {
+  render(<Catalog />, { wrapper });
+  expect(
+    await screen.findByRole("heading", { name: "Test Runner" }),
+  ).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Фильтры" }));
+  fireEvent.click(screen.getByRole("checkbox", { name: "Только со скидкой" }));
+  expect(
+    screen.getByRole("heading", { name: "Test Runner" }),
+  ).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Показать · 1" }));
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  expect(
+    screen.queryByRole("heading", { name: "Test Runner" }),
+  ).not.toBeInTheDocument();
+  expect(
+    screen.getByRole("heading", { name: "Essential Tee" }),
+  ).toBeInTheDocument();
+});
+test("each demo product has local gallery views and a custom gallery is never replaced", () => {
+  for (const item of seedProducts()) {
+    const photos = productPhotos(item);
+    expect(photos.length).toBeGreaterThanOrEqual(2);
+    expect(photos.every((src) => src.startsWith("/media/"))).toBe(true);
+    const images = [...item.images, "/uploaded.png"];
+    expect(productPhotos({ ...item, images })).toEqual(images);
+  }
+});
+test("switching between front and back selects the alternate cell of the apparel sheet", () => {
+  const hoodie = seedProducts().find((item) => item.id === "weekend-hoodie")!;
+  render(<ProductGallery product={hoodie} />);
+  fireEvent.click(screen.getByRole("button", { name: "Следующее фото" }));
+  const back = screen.getByRole("img", { name: "Weekend Hoodie — фото 2" });
+  expect(back.querySelector(".alternate")).toBeInTheDocument();
+});
+test("a one-size model can be added directly and removing it clears the receipt", async () => {
+  const item = { ...product, stock: { "ONE SIZE": 1 } };
+  function RemoveLine() {
+    const { setQuantity } = useStore();
+    return (
+      <button onClick={() => setQuantity(item.id, "ONE SIZE", 0)}>
+        Remove
+      </button>
+    );
+  }
+  render(
+    <>
+      <ProductDetails product={item} />
+      <RemoveLine />
+    </>,
+    { wrapper },
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Добавить в корзину" }));
+  expect(await screen.findByText("1 шт. в корзине")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Remove" }));
+  expect(screen.queryByText("0 шт. в корзине")).not.toBeInTheDocument();
+  expect(
+    screen.getByRole("button", { name: "Добавить в корзину" }),
+  ).toBeEnabled();
 });

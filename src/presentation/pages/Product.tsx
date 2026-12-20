@@ -10,6 +10,51 @@ import { categories, money } from "../format";
 import { useReducedMotion } from "../hooks/useOrbitSpring";
 import { useStore } from "../state/StoreProvider";
 
+// The confirmation in the purchase bar is always present. A small bag also
+// travels towards the counter when both controls are actually on screen.
+function animateBag(button: HTMLButtonElement) {
+  const bag = document.querySelector<HTMLElement>(".bag-button");
+  const icon = button.querySelector("svg");
+  if (!bag || !icon || !button.animate || button.closest("dialog")) return;
+  const from = icon.getBoundingClientRect();
+  const to = bag.getBoundingClientRect();
+  if (
+    to.bottom <= 0 ||
+    to.top < 0 ||
+    from.top < 0 ||
+    from.top > window.innerHeight
+  )
+    return;
+  const x = to.left + to.width / 2 - from.left - from.width / 2;
+  const y = to.top + to.height / 2 - from.top - from.height / 2;
+  const token = document.createElement("span");
+  token.className = "bag-flight";
+  token.setAttribute("aria-hidden", "true");
+  token.style.left = `${from.left + from.width / 2 - 20}px`;
+  token.style.top = `${from.top + from.height / 2 - 20}px`;
+  token.appendChild(icon.cloneNode(true));
+  document.body.appendChild(token);
+  const flight = token.animate(
+    [
+      { transform: "scale(.6)", opacity: 0 },
+      {
+        transform: `translate(${x * 0.6 + 40}px,${y * 0.35}px) scale(1.15) rotate(12deg)`,
+        opacity: 1,
+        offset: 0.36,
+      },
+      { transform: `translate(${x}px,${y}px) scale(.5)`, opacity: 0 },
+    ],
+    { duration: 680, easing: "cubic-bezier(.32,.08,.32,1)" },
+  );
+  flight.oncancel = () => token.remove();
+  flight.onfinish = () => {
+    token.remove();
+    if (bag.isConnected)
+      bag.animate([{ scale: 1 }, { scale: 1.07 }, { scale: 1 }], {
+        duration: 360,
+      });
+  };
+}
 export function ProductDetails({
   product,
   quick = false,
@@ -17,18 +62,36 @@ export function ProductDetails({
   product: Product;
   quick?: boolean;
 }) {
-  const { addToCart, favorites, toggleFavorite, setQuickView, setCartOpen } =
-    useStore();
-  const [size, setSize] = useState("");
+  const {
+    cart,
+    addToCart,
+    favorites,
+    toggleFavorite,
+    setQuickView,
+    setCartOpen,
+  } = useStore();
+  const [size, setSize] = useState(() => {
+    const sizes = Object.keys(product.stock);
+    return sizes.length === 1 && product.stock[sizes[0]] > 0 ? sizes[0] : "";
+  });
   const sizesRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const [celebration, setCelebration] = useState(0);
   const [showSizes, setShowSizes] = useState(false);
   const [sizeError, setSizeError] = useState(false);
-  const [added, setAdded] = useState(false);
+  const [justAdded, setAdded] = useState(false);
   const available = Object.values(product.stock).some((qty) => qty > 0);
   const favorite = favorites.includes(product.id);
-  const add = () => {
+  const quantity =
+    cart.find((line) => line.productId === product.id && line.size === size)
+      ?.quantity ?? 0;
+  const added = justAdded && quantity > 0;
+  const openCart = () => {
+    setQuickView(null);
+    setCartOpen(true);
+  };
+  const atLimit = !!size && quantity >= Math.min(product.stock[size], 20);
+  const add = (event: React.MouseEvent<HTMLButtonElement>) => {
     if (!size) {
       setSizeError(true);
       sizesRef.current?.scrollIntoView?.({
@@ -41,6 +104,7 @@ export function ProductDetails({
       return;
     }
     if (addToCart(product, size)) {
+      if (!reduced) animateBag(event.currentTarget);
       setAdded(true);
       setCelebration((value) => value + 1);
     }
@@ -50,6 +114,7 @@ export function ProductDetails({
       <div className="product-title-block">
         <div className="product-title-copy">
           <span className="eyebrow">
+            <i aria-hidden="true" className="speed-mark" />
             {product.brand} · {categories[product.category]}
           </span>
           <h1>{product.name}</h1>
@@ -134,9 +199,11 @@ export function ProductDetails({
         {showSizes && (
           <div className="size-guide" id={`size-guide-${product.id}`}>
             <p>
-              {product.category === "clothing"
-                ? "Размеры унисекс. Для свободной посадки выбирай на размер больше."
-                : "Измерь стопу от пятки до самого длинного пальца. Если между размерами — выбирай больший."}
+              {product.category === "accessories"
+                ? "У этой модели единый размер."
+                : product.category === "clothing"
+                  ? "Размеры унисекс. Для свободной посадки выбирай на размер больше."
+                  : "Измерь стопу от пятки до самого длинного пальца. Если между размерами — выбирай больший."}
             </p>
             {product.category !== "clothing" &&
             product.category !== "accessories" ? (
@@ -195,8 +262,8 @@ export function ProductDetails({
           <div className="add-row">
             <button
               className={`button add-to-cart ${added ? "button-added" : ""}`}
-              disabled={!available}
-              onClick={add}
+              disabled={!available || (atLimit && added)}
+              onClick={atLimit ? openCart : add}
             >
               <span
                 key={celebration}
@@ -207,7 +274,9 @@ export function ProductDetails({
                   ? "Скоро вернётся"
                   : added
                     ? "Добавлено в корзину"
-                    : "Добавить в корзину"}
+                    : atLimit
+                      ? "Перейти в корзину"
+                      : "Добавить в корзину"}
               </span>
               <Icon name="arrow" size={19} />
             </button>
@@ -222,23 +291,21 @@ export function ProductDetails({
                   <Icon name="check" size={17} />
                 </span>
                 <span>
-                  <strong>В корзине</strong>
-                  <span>Размер {size} уже в корзине</span>
+                  <strong>{quantity} шт. в корзине</strong>
+                  <span>
+                    {atLimit
+                      ? "Достигнут лимит для размера " + size
+                      : `Размер ${size} уже в корзине`}
+                  </span>
                 </span>
-                <button
-                  className="text-link"
-                  onClick={() => {
-                    setQuickView(null);
-                    setCartOpen(true);
-                  }}
-                >
+                <button className="text-link" onClick={openCart}>
                   К корзине <Icon name="arrow" size={16} />
                 </button>
               </div>
             )}
           </div>
         </div>
-        <p className="stock-note">
+        <p key={size} className="stock-note">
           <span className={available ? "stock-dot" : "stock-dot unavailable"} />
           {available
             ? size
@@ -332,7 +399,6 @@ export default function ProductPage() {
           <section className="section">
             <div className="section-heading">
               <div>
-                <span className="eyebrow">RECOMMENDED</span>
                 <h2>Другие модели</h2>
               </div>
               <Link className="text-link" to="/catalog">
