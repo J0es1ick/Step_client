@@ -25,6 +25,10 @@ for (const file of [
   "step-hero.png",
   "step-top-view.png",
   "step-floating.png",
+  "step-runner.png",
+  "step-footwear.png",
+  "step-footwear-top.png",
+  "step-lookbook.png",
   "step-orbit-collection.png",
   "product-placeholder.svg",
 ])

@@ -28,7 +28,7 @@ module.exports = (env = {}, argv = {}) => {
           exclude: /node_modules/,
         },
         { test: /\.css$/, use: ["style-loader", "css-loader"] },
-        { test: /\.(png|jpe?g|gif|svg|webp)$/i, type: "asset/resource" },
+        { test: /\.(png|jpe?g|gif|svg|webp|woff2?)$/i, type: "asset/resource" },
       ],
     },
     plugins: [
