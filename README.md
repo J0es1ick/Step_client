@@ -33,20 +33,20 @@ Workflow [.github/workflows/ci.yml](.github/workflows/ci.yml) проверяет
 2. В **Settings → Secrets and variables → Actions → Variables** добавьте `ENABLE_PAGES=true`.
 3. Запустите workflow вручную на основной ветке или отправьте следующий коммит в неё.
 
-После успешных проверок демо публикуется по адресу `https://J0es1ick.github.io/shoes_store_client/`. Само добавление workflow не публикует незапушенные локальные коммиты. Инструкции GitHub: [custom Pages workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+После успешных проверок демо публикуется по адресу [j0es1ick.github.io/Step_client/](https://j0es1ick.github.io/Step_client/). GitHub Actions собирает только отправленные на GitHub изменения. Подробнее в [инструкции GitHub по публикации Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
-Путь по умолчанию вычисляется из имени репозитория. Для собственного домена или пользовательского сайта задайте Actions variable `DEMO_BASE_PATH=/`. Демо использует `HashRouter`, поэтому прямые ссылки вида `/shoes_store_client/#/product/sage-runner` работают после перезагрузки без серверного fallback. Статические изображения и favicon учитывают подпапку.
+Путь по умолчанию вычисляется из имени репозитория с учётом регистра. Для собственного домена или пользовательского сайта задайте Actions variable `DEMO_BASE_PATH=/`. Демо использует `HashRouter`, поэтому прямые ссылки вида `/Step_client/#/product/sage-runner` работают после перезагрузки без серверного fallback. Статические изображения и favicon учитывают подпапку.
 
 Проверка такой сборки локально (PowerShell):
 
 ```powershell
-$env:DEMO_BASE_PATH = '/shoes_store_client/'
+$env:DEMO_BASE_PATH = '/Step_client/'
 npm run build:demo
 node scripts/check-demo-build.cjs
 npm run preview
 ```
 
-Откройте `http://127.0.0.1:5181/shoes_store_client/`. Для обычной корневой сборки удалите переменную или установите `/`.
+Откройте `http://127.0.0.1:5181/Step_client/`. Для обычной корневой сборки удалите переменную или установите `/`.
 
 ## Полная версия с API
 

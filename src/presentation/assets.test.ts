@@ -2,9 +2,9 @@ import { assetUrl } from "./assets";
 test("media resolve inside a GitHub project path while external images stay intact", () => {
   const previous = process.env.PUBLIC_URL;
   try {
-    process.env.PUBLIC_URL = "/shoes_store_client/";
+    process.env.PUBLIC_URL = "/Step_client/";
     expect(assetUrl("/media/step-hero.png")).toBe(
-      "/shoes_store_client/media/step-hero.png",
+      "/Step_client/media/step-hero.png",
     );
     expect(assetUrl("https://images.example/test.png")).toBe(
       "https://images.example/test.png",
