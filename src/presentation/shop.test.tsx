@@ -16,6 +16,7 @@ import { advanceOrbitMotion, OrbitMotion } from "./hooks/useOrbitSpring";
 import Admin from "./pages/Admin";
 import Catalog from "./pages/Catalog";
 import StoreSearch from "./components/StoreSearch";
+import ThemeToggle from "./components/ThemeToggle";
 
 const product: Product = {
   id: "test",
@@ -445,4 +446,40 @@ test("quick view groups favorites with the purchase action and keeps them indepe
   expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   fireEvent.click(button);
   expect(button).toHaveAttribute("aria-pressed", "false");
+});
+
+describe("theme switch", () => {
+  afterEach(() => {
+    delete document.documentElement.dataset.theme;
+  });
+
+  test("starts light and restores the selected theme after remounting", async () => {
+    const toggle = () => screen.getByRole("button", { name: "Тёмная тема" });
+    const first = render(<ThemeToggle />, { wrapper });
+    expect(toggle()).toHaveAttribute("aria-pressed", "false");
+    fireEvent.click(toggle());
+    expect(document.documentElement).toHaveAttribute("data-theme", "dark");
+    expect(localStorage.getItem("step-theme-v1")).toBe(JSON.stringify("dark"));
+    first.unmount();
+    delete document.documentElement.dataset.theme;
+
+    render(<ThemeToggle />, { wrapper });
+    expect(toggle()).toHaveAttribute("aria-pressed", "true");
+    expect(document.documentElement).toHaveAttribute("data-theme", "dark");
+    fireEvent.click(toggle());
+    expect(document.documentElement).toHaveAttribute("data-theme", "light");
+    await waitFor(() =>
+      expect(localStorage.getItem("step-theme-v1")).toBe(
+        JSON.stringify("light"),
+      ),
+    );
+  });
+
+  test("ignores an unknown saved theme", async () => {
+    localStorage.setItem("step-theme-v1", JSON.stringify("invalid"));
+    render(<ThemeToggle />, { wrapper });
+    await waitFor(() =>
+      expect(document.documentElement).toHaveAttribute("data-theme", "light"),
+    );
+  });
 });

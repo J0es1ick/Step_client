@@ -5,6 +5,7 @@ import Icon from "./Icon";
 import { useReducedMotion } from "../hooks/useOrbitSpring";
 import { Wordmark } from "./ShowroomArt";
 import StoreSearch from "./StoreSearch";
+import ThemeToggle from "./ThemeToggle";
 
 export function Header() {
   const { shop, user, favorites, cart, setCartOpen, setAuthOpen } = useStore();
@@ -68,6 +69,7 @@ export function Header() {
               Админка
             </Link>
           )}
+          <ThemeToggle />
           <button
             className="icon-button"
             aria-label="Поиск"

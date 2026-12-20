@@ -1,0 +1,131 @@
+/* Surface and text roles shared by the storefront, dialogs and workspace. */
+/* Blend the gallery gradients directly. A document snapshot would block taps during the switch. */
+@property --dark-weight {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+:root {
+  --dark-weight: 0%;
+  --theme-duration: 0.38s;
+  color-scheme: light;
+  --ink: #161715;
+  --on-ink: #fff;
+  --ink-hover: #3b3c40;
+  --signal: #ff5527;
+  --muted: #676a66;
+  --accent: #dc421b;
+  --accent-hover: #c83915;
+  --on-accent: #fff;
+  --accent-soft: #fff0e9;
+  --paper: #fafaf9;
+  --surface: #fff;
+  --field: #f7f7f8;
+  --soft: #ededee;
+  --hover: #e6e6e8;
+  --line: #e4e4e7;
+  --strong-line: #cccdd1;
+  --panel: #161715;
+  --glass: #ffffffed;
+  --media-label: #ffffffdb;
+  --media-tile: #f3f3f5;
+  --error: #ae402d;
+  --error-bg: #fff0eb;
+  --success: #4d6c57;
+  --success-bg: #eaf1ec;
+  --track-line: white;
+  --tone-strength: 30%;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --dark-weight: 100%;
+  --tone-strength: 18%;
+  --track-line: #ffffff4a;
+  --ink: #f6f6f4;
+  --on-ink: #161718;
+  --ink-hover: #dedfdb;
+  --signal: #ff6338;
+  --muted: #b7b9bf;
+  --accent: #ff815e;
+  --accent-hover: #ff9a79;
+  --on-accent: #20150f;
+  --accent-soft: #432822;
+  --paper: #101113;
+  --surface: #1b1c20;
+  --field: #232529;
+  --soft: #292b30;
+  --hover: #34363c;
+  --line: #37393f;
+  --strong-line: #555860;
+  --panel: #27292e;
+  --glass: #202125ed;
+  --media-label: #16171ad9;
+  --media-tile: #303238;
+  --error: #ffab96;
+  --error-bg: #421f1c;
+  --success: #9cdeba;
+  --success-bg: #1e372c;
+}
+.header-actions .theme-toggle {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  position: relative;
+  border-radius: 50%;
+}
+.theme-toggle svg {
+  grid-area: 1/1;
+  transition:
+    rotate 0.48s var(--ease-out),
+    scale 0.48s var(--ease-out),
+    opacity 0.24s;
+}
+.theme-toggle[aria-pressed="false"] svg:last-child,
+.theme-toggle[aria-pressed="true"] svg:first-child {
+  opacity: 0;
+  rotate: -80deg;
+  scale: 0.4;
+}
+.theme-toggle:hover svg {
+  color: var(--accent);
+}
+
+:where(
+  body,
+  .site-header,
+  .mobile-dock,
+  .shop-footer,
+  .catalog-search,
+  .filters,
+  .badge,
+  .info-body,
+  .account-nav,
+  .account-panel,
+  .order-card,
+  .workspace-panel,
+  .workspace-tabs,
+  .admin-stats > div,
+  .admin-search,
+  .purchase-actions,
+  .checkout-signin,
+  .delivery-options label
+) {
+  transition:
+    background-color var(--theme-duration),
+    border-color var(--theme-duration),
+    color var(--theme-duration);
+}
+:where(.orbit-collection, .product-stage) {
+  transition: --dark-weight var(--theme-duration);
+}
+:where(
+  .orbit-name,
+  .orbit-variant,
+  .orbit-counter strong,
+  .product-title-copy .eyebrow
+) {
+  transition: color var(--theme-duration);
+}
+.track-art [stroke] {
+  transition: stroke var(--theme-duration);
+}

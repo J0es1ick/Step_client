@@ -15,6 +15,7 @@ import { CartLine, Product, User } from "../../domain/models";
 const validFavorites = (v: unknown) =>
   Array.isArray(v) && v.every((s) => typeof s === "string");
 interface StoreContext {
+  preferences: Preferences;
   shop: ShopGateway;
   resetDemo: () => Promise<void>;
   products: Product[];
@@ -166,6 +167,7 @@ export function StoreProvider({
   return (
     <Context.Provider
       value={{
+        preferences,
         shop,
         resetDemo: async () => {
           if (!shop.preview) return;

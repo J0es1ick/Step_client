@@ -7,7 +7,7 @@
   height: 36px;
   font-size: 15px;
   font-weight: 500;
-  background: #e8e8eb;
+  background: var(--soft);
   border-radius: 50%;
   letter-spacing: 0;
 }
@@ -25,8 +25,8 @@
 .checkout-bag,
 .checkout-section,
 .checkout-signin {
-  background: white;
-  border: 1px solid #ededf0;
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 26px;
   padding: 28px;
 }
@@ -37,7 +37,7 @@
   gap: 16px;
 }
 .panel-heading > svg {
-  color: #92939b;
+  color: var(--muted);
 }
 .panel-heading h2 {
   font-size: 26px;
@@ -62,7 +62,7 @@
   display: block;
   width: 110px;
   height: 128px;
-  background: #f5f5f7;
+  background: var(--media-tile);
   border-radius: 20px;
   overflow: hidden;
 }
@@ -85,7 +85,7 @@
 }
 .cart-item-info > .small {
   font-size: 9px;
-  color: #9697a0;
+  color: var(--muted);
 }
 .cart-item-info h3 {
   font-size: 17px;
@@ -102,9 +102,9 @@
 .quantity-control {
   display: inline-flex;
   align-items: center;
-  border: 1px solid #e5e5e9;
+  border: 1px solid var(--line);
   border-radius: 40px;
-  background: white;
+  background: var(--surface);
   overflow: hidden;
   margin: 0;
 }
@@ -117,7 +117,7 @@
   padding: 0;
 }
 .quantity-control button:hover:not(:disabled) {
-  background: #efeff2;
+  background: var(--soft);
 }
 .quantity-value {
   min-width: 28px;
@@ -138,12 +138,12 @@
   width: 36px;
   height: 36px;
   min-height: 36px;
-  color: #999aa2;
+  color: var(--muted);
   border-radius: 50%;
-  background: #f5f5f7;
+  background: var(--media-tile);
 }
 .cart-item-end .icon-button:hover {
-  background: #fff0eb;
+  background: var(--error-bg);
   color: var(--accent);
 }
 .checkout-fields {
@@ -167,8 +167,8 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  border: 1px solid #dedee4;
-  color: #92939b;
+  border: 1px solid var(--line);
+  color: var(--muted);
   font-size: 10px;
 }
 .checkout-section .field:last-child {
@@ -187,8 +187,8 @@
   align-items: start;
   gap: 12px;
   padding: 19px;
-  border: 1px solid #e5e5e9;
-  background: #fafafb;
+  border: 1px solid var(--line);
+  background: var(--field);
   border-radius: 18px;
   transition:
     background 0.3s,
@@ -211,12 +211,12 @@
 }
 .delivery-options label.selected {
   border-color: var(--ink);
-  background: white;
+  background: var(--surface);
   box-shadow: 0 5px 15px #20212406;
 }
 .delivery-options label > svg {
   width: 20px;
-  color: #8b8c94;
+  color: var(--muted);
 }
 .delivery-options label.selected > svg {
   color: var(--ink);
@@ -311,7 +311,7 @@
 .order-summary .button {
   margin-top: 16px;
   background: var(--accent);
-  color: white;
+  color: var(--on-accent);
   min-height: 50px;
   font-size: 12px;
 }
@@ -359,7 +359,7 @@
   vertical-align: middle;
   letter-spacing: 0;
   font-weight: 650;
-  background: #eeeef1;
+  background: var(--soft);
   color: var(--muted);
   font-size: 12px;
   width: 28px;
@@ -387,7 +387,7 @@
 }
 .delivery-progress > div {
   height: 3px;
-  background: #eeeef1;
+  background: var(--line);
   border-radius: 20px;
   overflow: hidden;
   margin-top: 12px;
@@ -423,7 +423,7 @@
   flex-shrink: 0;
   padding: 22px;
   border-radius: 23px;
-  background: #f3f3f5;
+  background: var(--soft);
   margin-top: 18px;
 }
 .drawer-summary > div {
@@ -450,7 +450,7 @@
 .order-success {
   max-width: 660px;
   margin: 35px auto;
-  background: white;
+  background: var(--surface);
   border-radius: 30px;
   padding: 48px;
 }

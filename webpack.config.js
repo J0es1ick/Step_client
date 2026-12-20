@@ -35,6 +35,7 @@ module.exports = (env = {}, argv = {}) => {
       new HtmlWebpackPlugin({
         template: "./public/index.html",
         basePath: base,
+        demo,
       }),
       new DefinePlugin({
         "process.env.REACT_APP_DEMO": JSON.stringify(String(demo)),

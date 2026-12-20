@@ -60,7 +60,7 @@
   min-height: 44px;
   border-radius: 50%;
   border: 1px solid var(--line);
-  background: white;
+  background: var(--surface);
   color: var(--ink);
 }
 .save-product.is-favorite {
@@ -81,7 +81,11 @@
 }
 .product-stage {
   border-radius: 30px;
-  background: linear-gradient(130deg, #f1f2ef, #e2e3df);
+  background: linear-gradient(
+    130deg,
+    color-mix(in srgb, #f1f2ef, #25272c var(--dark-weight)),
+    color-mix(in srgb, #e2e3df, #35373c var(--dark-weight))
+  );
   aspect-ratio: 1.08;
   max-height: max(460px, 100svh - 268px);
   width: 100%;
@@ -110,7 +114,7 @@
   inset: 13%;
   display: block;
   transition: transform 0.8s var(--ease-out);
-  filter: drop-shadow(0 24px 16px #20212418);
+  filter: drop-shadow(0 24px 16px light-dark(#20212418, #0005));
 }
 .gallery-artwork > .orbit-sprite {
   width: min(100%, 108cqh);
@@ -121,16 +125,16 @@
   font-size: 10px;
   padding: 7px 12px;
   border-radius: 20px;
-  background: #ffffffdb;
+  background: var(--media-label);
 }
 .gallery-badge {
   border-radius: 20px;
-  background: white;
+  background: var(--surface);
   color: var(--ink);
   font-size: 11px;
 }
 .gallery-pagination {
-  background: #ffffffd9;
+  background: var(--media-label);
   border-radius: 20px;
   padding: 6px 12px;
   line-height: 1;
@@ -142,19 +146,19 @@
   color: var(--muted);
 }
 .gallery-zoom {
-  background: #ffffffeb;
+  background: var(--media-label);
   color: var(--ink);
   border-radius: 30px;
   font-size: 10px;
 }
 .gallery-arrows button {
-  background: #ffffffdb;
+  background: var(--media-label);
   color: var(--ink);
   backdrop-filter: blur(10px);
 }
 .gallery-arrows button:hover {
   background: var(--ink);
-  color: white;
+  color: var(--on-ink);
 }
 .gallery-rail {
   gap: 12px;
@@ -167,7 +171,7 @@
   padding: 2px;
 }
 .gallery-thumbnails button {
-  background: white;
+  background: var(--surface);
   width: 64px;
   height: 64px;
   min-width: 64px;
@@ -177,12 +181,12 @@
 }
 .gallery-thumbnails button.selected {
   border-color: var(--ink);
-  background: white;
+  background: var(--surface);
   box-shadow: 0 4px 10px #20212408;
 }
 .gallery-thumbnails button:hover {
   transform: translateY(-2px);
-  border-color: #c8c9ce;
+  border-color: var(--strong-line);
 }
 .thumbnail-artwork {
   position: relative;
@@ -202,7 +206,7 @@
   height: 24px;
   box-shadow:
     0 0 0 3px var(--paper),
-    0 0 0 4px #d7d7dc;
+    0 0 0 4px var(--line);
 }
 .size-heading {
   align-items: center;
@@ -229,19 +233,19 @@
   min-width: 0;
   width: auto;
   min-height: 48px;
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 13px;
   font-size: 13px;
 }
 .size-selector button:not(:disabled):hover {
-  border-color: #aaaab3;
-  background: #ededf0;
+  border-color: var(--strong-line);
+  background: var(--hover);
 }
 .size-selector button.selected,
 .size-selector button.selected:hover {
   background: var(--ink);
-  color: white;
+  color: var(--on-ink);
   border-color: var(--ink);
   box-shadow: 0 5px 12px #20212417;
 }
@@ -254,7 +258,7 @@
   opacity: 0.35;
 }
 .size-guide {
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 18px;
   margin-bottom: 18px;
@@ -273,7 +277,7 @@
   padding: 20px;
   border-radius: 24px;
   color: white;
-  background: var(--ink);
+  background: var(--panel);
   margin-top: 24px;
   box-shadow: 0 10px 30px #2021240a;
 }
@@ -302,7 +306,7 @@
   justify-content: center;
   border-radius: 30px;
   background: var(--accent);
-  color: white;
+  color: var(--on-accent);
   padding: 13px 18px;
   gap: 10px;
 }
@@ -317,8 +321,8 @@
 }
 .add-row .button-added,
 .add-row .button-added:hover:not(:disabled) {
-  color: var(--ink);
-  background: white;
+  color: #161715;
+  background: #fff;
   opacity: 1;
 }
 .add-row .add-to-cart > svg {
@@ -551,7 +555,7 @@
     font-size: 9px;
   }
   .gallery-zoom {
-    background: white;
+    background: var(--surface);
   }
   .gallery-badge,
   .gallery-edition {

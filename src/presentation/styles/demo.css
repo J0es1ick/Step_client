@@ -5,9 +5,9 @@
   gap: 7px;
   min-height: 32px;
   background: transparent;
-  border: 1px solid #dbdbd8;
+  border: 1px solid var(--line);
   border-radius: 22px;
-  color: #53544f;
+  color: var(--muted);
   font-size: 12px;
   font-weight: 650;
   padding: 0 13px;
@@ -20,7 +20,7 @@
   background: var(--signal);
 }
 .demo-trigger:hover {
-  background: #efefeb;
+  background: var(--soft);
   color: var(--ink);
 }
 .demo-access {

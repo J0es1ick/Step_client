@@ -28,6 +28,13 @@ const paths: Record<string, React.ReactNode> = {
     </>
   ),
   chevron: <path d="m9 5 7 7-7 7" />,
+  moon: <path d="M20.9 13.4A9.1 9.1 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z" />,
+  sun: (
+    <>
+      <circle cx="12" cy="12" r="4.3" />
+      <path d="M12 1.5v2.3m0 16.4v2.3M1.5 12h2.3m16.4 0h2.3M4.6 4.6l1.6 1.6m11.6 11.6 1.6 1.6m0-14.8-1.6 1.6M6.2 17.8l-1.6 1.6" />
+    </>
+  ),
   search: (
     <>
       <circle cx="10.5" cy="10.5" r="6.5" />

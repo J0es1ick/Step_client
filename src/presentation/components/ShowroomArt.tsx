@@ -13,12 +13,12 @@ export function TrackArtwork() {
     >
       <path
         d="M170 730C90 582 337 319 678 118C905-16 1088-76 1166-67"
-        stroke="white"
+        stroke="var(--track-line)"
         strokeWidth="2"
       />
       <path
         d="M134 735C25 573 351 248 774 39C889-18 960-40 1050-64"
-        stroke="white"
+        stroke="var(--track-line)"
         strokeWidth="1.5"
         opacity=".8"
       />
@@ -28,7 +28,7 @@ export function TrackArtwork() {
       />
       <path
         d="M103 608C127 516 239 411 313 346M853 454C984 372 1090 276 1170 160"
-        stroke="white"
+        stroke="var(--track-line)"
         strokeWidth="2"
       />
       <path

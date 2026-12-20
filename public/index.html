@@ -3,7 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#fafaf9" />
+    <style>
+      html { background: #fafaf9; }
+      html[data-theme="dark"] { background: #101113; color-scheme: dark; }
+    </style>
+    <script>
+      // Match BrowserPreferences before the app bundle paints the first frame.
+      try {
+        const key = "<%= htmlWebpackPlugin.options.demo ? 'step-demo-' : 'step-' %>theme-v1";
+        if (JSON.parse(localStorage.getItem(key)) === "dark") {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch { /* Storage is optional. */ }
+    </script>
     <meta
       name="description"
       content="STEP — обувь и одежда в твоём ритме. Найди свою пару, собери любимый образ и открывай город заново."

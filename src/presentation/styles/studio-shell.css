@@ -1,15 +1,6 @@
 /* STEP Studio: a quiet gallery, sculptural products, warm interaction accents. */
 :root {
-  --ink: #161715;
   --poster: "Anton", "Manrope Variable", sans-serif;
-  --signal: #ff5527;
-  --muted: #676a66;
-  --accent: #dc421b;
-  --accent-hover: #c83915;
-  --accent-soft: #fff0e9;
-  --soft: #ededee;
-  --paper: #fafaf9;
-  --line: #e4e4e7;
   --display: var(--font);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -20,7 +11,7 @@ body {
   background: var(--paper);
 }
 ::selection {
-  background: #ffd5c7;
+  background: light-dark(#ffd5c7, #7d3624);
 }
 .container {
   width: min(1600px, calc(100% - clamp(56px, 6.4vw, 112px)));
@@ -44,6 +35,10 @@ textarea {
     translate 0.42s var(--ease-out),
     scale 0.44s cubic-bezier(0.2, 1.7, 0.4, 1);
 }
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+}
 input:focus,
 textarea:focus,
 select:focus {
@@ -55,7 +50,7 @@ select:focus {
   border: 1px solid transparent;
   border-radius: 100px;
   background: var(--ink);
-  color: white;
+  color: var(--on-ink);
   padding: 13px 24px;
   gap: 14px;
   font-size: 12px;
@@ -63,8 +58,8 @@ select:focus {
   box-shadow: none;
 }
 .button:hover:not(:disabled) {
-  background: #3b3c40;
-  color: white;
+  background: var(--ink-hover);
+  color: var(--on-ink);
   transform: translateY(-2px);
   box-shadow: 0 8px 20px #20212418;
 }
@@ -74,14 +69,14 @@ select:focus {
 .button-light,
 .button-outline {
   color: var(--ink);
-  background: white;
+  background: var(--surface);
   border-color: var(--line);
 }
 .button-light:hover:not(:disabled),
 .button-outline:hover:not(:disabled) {
   background: var(--soft);
   color: var(--ink);
-  border-color: #cccdd1;
+  border-color: var(--strong-line);
 }
 .icon-button {
   min-width: 44px;
@@ -184,11 +179,11 @@ select:focus {
 }
 .header-admin:hover {
   background: var(--ink);
-  color: white;
+  color: var(--on-ink);
 }
 .count {
   background: var(--ink);
-  color: white;
+  color: var(--on-ink);
 }
 .small-count {
   background: var(--signal);
@@ -204,7 +199,7 @@ select:focus {
 .bag-button {
   height: 46px;
   background: var(--ink);
-  color: white;
+  color: var(--on-ink);
   font-weight: 650;
   font-size: 13px;
   border: 0;
@@ -214,11 +209,11 @@ select:focus {
   margin-left: 12px;
 }
 .bag-button:hover {
-  background: #333530;
+  background: var(--ink-hover);
   transform: translateY(-2px);
 }
 .bag-button .count {
-  background: white;
+  background: var(--surface);
   color: var(--ink);
   font-size: 11px;
   width: 23px;
@@ -254,6 +249,44 @@ select:focus {
   }
   .header-actions .icon-button {
     min-width: 36px;
+    min-height: 36px;
+  }
+}
+@media (min-width: 761px) and (max-width: 830px) {
+  .header-main {
+    gap: 9px;
+  }
+  .desktop-nav {
+    gap: 13px;
+    margin-left: 4px;
+  }
+  .header-actions .icon-button {
+    width: 35px;
+    min-width: 35px;
+    min-height: 36px;
+  }
+  .header-main .demo-trigger {
+    padding-inline: 9px;
+  }
+}
+@media (min-width: 1021px) and (max-width: 1150px) {
+  .header-main {
+    gap: 14px;
+  }
+  .desktop-nav {
+    gap: 19px;
+    margin-left: 10px;
+  }
+  .header-actions {
+    gap: 1px;
+  }
+  .header-actions .icon-button {
+    min-width: 38px;
+    min-height: 38px;
+    width: 38px;
+  }
+  .bag-button {
+    margin-left: 4px;
   }
 }
 @media (max-width: 760px) {
@@ -284,7 +317,7 @@ select:focus {
   }
   .header-actions .bag-button .count {
     background: var(--ink);
-    color: white;
+    color: var(--on-ink);
     width: 20px;
     height: 20px;
     font-size: 10px;

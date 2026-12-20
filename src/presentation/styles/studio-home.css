@@ -7,7 +7,7 @@
   isolation: isolate;
   overflow: hidden;
   border-radius: 30px;
-  background: #e9e9e6;
+  background: var(--soft);
   container-type: inline-size;
 }
 .orbit-stage {
@@ -47,17 +47,17 @@
   letter-spacing: -0.02em;
   color: var(--ink);
   border-radius: 40px;
-  background: #ffffff75;
-  border: 1px solid #fff9;
+  background: light-dark(#ffffff75, #ffffff0b);
+  border: 1px solid light-dark(#fff9, #ffffff21);
   backdrop-filter: blur(15px);
 }
 .showroom-switch button:hover {
-  background: #fff;
+  background: var(--surface);
   translate: 0 -2px;
 }
 .showroom-switch button[aria-pressed="true"] {
   background: var(--ink);
-  color: white;
+  color: var(--on-ink);
   border-color: var(--ink);
 }
 .showroom-switch button[aria-pressed="true"] svg {
@@ -78,7 +78,12 @@
   inset: 0;
   isolation: isolate;
   container-type: size;
-  background: linear-gradient(112deg, #f0f0ee 9%, #ebece9 50%, #dedfda);
+  background: linear-gradient(
+    112deg,
+    color-mix(in srgb, #f0f0ee, #191a1d var(--dark-weight)) 9%,
+    color-mix(in srgb, #ebece9, #202226 var(--dark-weight)) 50%,
+    color-mix(in srgb, #dedfda, #34363b var(--dark-weight))
+  );
 }
 .orbit-collection::before {
   content: "";
@@ -88,7 +93,7 @@
   pointer-events: none;
   background: radial-gradient(
     ellipse at 86% 30%,
-    color-mix(in srgb, var(--product-tone) 30%, transparent),
+    color-mix(in srgb, var(--product-tone) var(--tone-strength), transparent),
     transparent 58%
   );
 }
@@ -207,7 +212,7 @@
 }
 .orbit-variant {
   font-size: 14px;
-  color: #535651;
+  color: light-dark(#535651, #cdced2);
   font-weight: 550;
 }
 .orbit-variant i {
@@ -215,7 +220,7 @@
   height: 14px;
   border: 2px solid #fff;
   border-radius: 50%;
-  box-shadow: 0 0 0 1px #0002;
+  box-shadow: 0 0 0 1px light-dark(#0002, #ffffff33);
 }
 .orbit-variant span,
 .orbit-kicker {
@@ -233,7 +238,7 @@
   letter-spacing: -0.055em;
 }
 .orbit-price del {
-  color: #767773;
+  color: var(--muted);
   font-size: 15px;
 }
 .caption-copy > :not(.orbit-name) {
@@ -269,7 +274,7 @@
   gap: 28px;
   padding: 0 24px;
   background: var(--ink);
-  color: white;
+  color: var(--on-ink);
   height: 54px;
   border-radius: 36px;
   font-size: 14px;
@@ -285,7 +290,7 @@
   height: 54px;
   flex-basis: 54px;
   width: 54px;
-  border: 1px solid #14141433;
+  border: 1px solid var(--strong-line);
   display: grid;
   place-items: center;
   background: transparent;
@@ -293,8 +298,8 @@
 .orbit-actions .orbit-save:hover,
 .orbit-actions .orbit-save.is-favorite {
   color: var(--signal);
-  background: white;
-  border-color: white;
+  background: var(--surface);
+  border-color: var(--surface);
 }
 .orbit-controls,
 .orbit-rail {
@@ -319,7 +324,7 @@
   border-radius: 50%;
   width: 46px;
   height: 46px;
-  border: 1px solid #1113;
+  border: 1px solid light-dark(#1113, #ffffff40);
 }
 .orbit-arrow.previous {
   rotate: 180deg;
@@ -327,8 +332,8 @@
 .orbit-arrow:enabled:hover,
 .motion-toggle:hover,
 .orbit-browse:hover {
-  background: #fff;
-  border-color: #fff;
+  background: var(--surface);
+  border-color: var(--surface);
   transform: scale(1.06);
 }
 .orbit-counter {
@@ -339,7 +344,7 @@
   font-size: 12px;
   font-weight: 650;
   font-variant-numeric: tabular-nums;
-  color: #696b67;
+  color: var(--muted);
 }
 .orbit-counter strong {
   font-size: 14px;
@@ -349,7 +354,7 @@
 .orbit-progress {
   height: 2px;
   width: clamp(50px, 7vw, 125px);
-  background: #12131326;
+  background: light-dark(#12131326, #ffffff2b);
 }
 .orbit-progress span {
   display: block;
@@ -362,7 +367,7 @@
   position: relative;
   width: 36px;
   height: 36px;
-  border-color: #0002;
+  border-color: light-dark(#0002, #ffffff33);
 }
 .motion-toggle svg + svg {
   position: absolute;
@@ -397,8 +402,8 @@ html[data-ambient-paused="true"] .motion-toggle circle {
 .orbit-rail button {
   width: min(6.6cqw, calc(46cqw / var(--items)));
   height: min(5cqw, 73px);
-  background: #ffffff80;
-  border: 1px solid #fff9;
+  background: light-dark(#ffffff80, #ffffff14);
+  border: 1px solid light-dark(#fff9, #ffffff21);
   border-radius: 16px;
   padding: 3px;
   backdrop-filter: blur(10px);
@@ -416,7 +421,7 @@ html[data-ambient-paused="true"] .motion-toggle circle {
   transform: translateY(-5px) scale(1.12) rotate(-5deg);
 }
 .orbit-rail button[aria-pressed="true"] {
-  background: #fff;
+  background: var(--surface);
   border-color: var(--ink);
   box-shadow: 0 3px 8px #0000000a;
 }
@@ -435,8 +440,8 @@ html[data-ambient-paused="true"] .motion-toggle circle {
   top: var(--gutter);
   rotate: 90deg;
   z-index: 3;
-  border-color: #fff9;
-  background: #ffffff80;
+  border-color: light-dark(#fff9, #ffffff21);
+  background: light-dark(#ffffff80, #ffffff14);
 }
 .orbit-peek {
   position: absolute;
@@ -448,6 +453,7 @@ html[data-ambient-paused="true"] .motion-toggle circle {
   height: 42px;
   cursor: pointer;
   background: white;
+  color: #161715;
   box-shadow: 0 3px 16px #18191624;
 }
 .orbit-peek::before {
@@ -912,7 +918,7 @@ html[data-ambient-paused="true"] .motion-toggle circle {
   aspect-ratio: 1;
   border-radius: 50%;
   background: white;
-  color: var(--ink);
+  color: #161715;
   transition:
     color 0.25s,
     background-color 0.25s,

@@ -7,6 +7,9 @@
   pointer-events: none;
   -webkit-user-drag: none;
 }
+:root[data-theme="dark"] .orbit-photo {
+  mix-blend-mode: normal;
+}
 .orbit-photo {
   mix-blend-mode: multiply;
   border-radius: 6px;
@@ -77,7 +80,7 @@
   align-items: center;
   gap: 20px;
   font-size: 12px;
-  color: #787871;
+  color: var(--muted);
   text-align: center;
 }
 .orbit-state h1 {
@@ -90,8 +93,8 @@
   display: block;
   width: 50px;
   height: 50px;
-  border: 1px solid #dfdfd5;
-  border-top-color: #5a5a51;
+  border: 1px solid var(--line);
+  border-top-color: var(--muted);
   border-radius: 50%;
   animation: orbit-loading 1s linear infinite;
 }
@@ -126,7 +129,7 @@
   cursor: grabbing;
 }
 .orbit-stage:focus-visible {
-  outline: 1px dashed #14151766;
+  outline: 1px dashed light-dark(#14151766, #ffffff99);
   border-radius: 30px;
 }
 .orbit-item {
@@ -170,7 +173,7 @@
   transition: transform 1s var(--ease-out);
 }
 .orbit-tilt > .orbit-cutout {
-  filter: drop-shadow(3px 16px 10px #1a201417);
+  filter: drop-shadow(3px 16px 10px light-dark(#1a201417, #0005));
   margin: auto;
 }
 .orbit-tilt > .orbit-sprite {
@@ -187,7 +190,7 @@
   width: 58%;
   height: 5%;
   border-radius: 50%;
-  background: #27231a52;
+  background: light-dark(#27231a52, #000a);
   filter: blur(13px);
   transform: rotate(-4deg);
   animation: ground-light 5.2s ease-in-out infinite;

@@ -7,18 +7,18 @@
   }
 }
 .modal {
-  background: white;
+  background: var(--surface);
   border: 0;
   border-radius: 28px;
   box-shadow: 0 30px 120px #14151b30;
 }
 .modal::backdrop {
-  background: #17181e59;
+  background: light-dark(#17181e59, #050609a3);
   backdrop-filter: blur(7px);
 }
 .modal-close,
 .modal-wide .modal-close {
-  background: #f0f0f2;
+  background: var(--soft);
   color: var(--ink);
   width: 40px;
   height: 40px;
@@ -28,7 +28,7 @@
 .field input,
 .field textarea,
 .field select {
-  background: #f7f7f8;
+  background: var(--field);
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 13px 15px;
@@ -37,13 +37,13 @@
 .field textarea:focus,
 .field select:focus {
   border-color: var(--accent);
-  background: white;
+  background: var(--surface);
   box-shadow: 0 0 0 4px #ed654b0d;
   outline: 0;
 }
 .field {
   font-size: 11px;
-  color: #65666d;
+  color: var(--muted);
 }
 .auth-form {
   padding: 42px;
@@ -54,7 +54,7 @@
 .auth-tabs {
   border: 0;
   border-radius: 40px;
-  background: #f0f0f2;
+  background: var(--soft);
   padding: 4px;
 }
 .auth-tabs button {
@@ -63,21 +63,21 @@
   font-size: 11px;
 }
 .auth-tabs button.active {
-  background: white;
+  background: var(--surface);
   color: var(--ink);
   box-shadow: 0 3px 8px #20212406;
 }
 .form-error,
 .field-error {
-  color: #ae402d;
+  color: var(--error);
 }
 .form-error {
-  background: #fff0eb;
+  background: var(--error-bg);
   border-radius: 12px;
 }
 .empty-icon,
 .success-icon {
-  background: #ececee;
+  background: var(--soft);
   color: var(--ink);
   border-radius: 50%;
 }
@@ -86,14 +86,14 @@
 }
 .success-ticket {
   border-radius: 24px;
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--line);
 }
 .info-page {
   max-width: 850px;
 }
 .info-body {
-  background: white;
+  background: var(--surface);
   border-radius: 28px;
   padding: 36px;
   margin-block: 32px;
@@ -103,25 +103,25 @@
 }
 .info-body p,
 .info-body li {
-  color: #72737b;
+  color: var(--muted);
 }
 .info-callout {
-  background: #f2f2f4;
+  background: var(--soft);
   border: 0;
   border-radius: 18px;
 }
 .size-table th {
-  background: #f1f1f3;
+  background: var(--soft);
 }
 .toast {
   background: var(--ink);
-  color: white;
+  color: var(--on-ink);
   border: 1px solid #ffffff18;
   border-radius: 40px;
   box-shadow: 0 12px 35px #20212420;
 }
 .toast svg {
-  color: #ff9e84;
+  color: light-dark(#ff9e84, #be411c);
 }
 .search-modal {
   width: min(650px, calc(100% - 24px));
@@ -139,7 +139,7 @@
   align-items: center;
   gap: 12px;
   padding: 7px 8px 7px 19px;
-  background: #f3f4f1;
+  background: var(--field);
   border-radius: 32px;
   border: 1px solid transparent;
   transition:
@@ -164,15 +164,15 @@
   flex: 0 0 36px;
   height: 36px;
   border-radius: 50%;
-  background: #e8e8e5;
+  background: var(--hover);
 }
 .lookup button:last-child {
-  color: white;
+  color: var(--on-ink);
   background: var(--ink);
 }
 .lookup button:hover {
   background: var(--signal);
-  color: white;
+  color: var(--on-ink);
 }
 .lookup-nav {
   display: grid;
@@ -218,7 +218,7 @@
   display: block;
   padding: 5px;
   border-radius: 13px;
-  background: #f1f1ee;
+  background: var(--media-tile);
   transition: transform 0.55s var(--ease-out);
 }
 .lookup-item:hover .lookup-art {

@@ -2,6 +2,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 const base = process.env.DEMO_BASE_PATH || "/";
 const html = fs.readFileSync("dist/index.html", "utf8");
+if (!html.includes("step-demo-theme-v1"))
+  throw new Error("Missing demo theme key in the initial document");
 const values = (attribute) =>
   [
     ...html.matchAll(
