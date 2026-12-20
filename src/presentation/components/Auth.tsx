@@ -2,7 +2,8 @@ import React, { FormEvent, useState } from "react";
 import { errorText } from "../../application/errors";
 
 import { useStore } from "../state/StoreProvider";
-import { DemoAccess } from "./DemoBanner";
+import { DemoAccess } from "./DemoAccess";
+import { Wordmark } from "./ShowroomArt";
 import Icon from "./Icon";
 import Modal from "./Modal";
 
@@ -37,7 +38,9 @@ export function AuthForm() {
   if (shop.preview)
     return (
       <div className="auth-form">
-        <span className="auth-wordmark">STEP.</span>
+        <span className="auth-wordmark">
+          <Wordmark />
+        </span>
         <span className="eyebrow">ДЕМОНСТРАЦИОННЫЙ ДОСТУП</span>
         <h2>Выберите профиль</h2>
         <DemoAccess />
@@ -45,7 +48,9 @@ export function AuthForm() {
     );
   return (
     <div className="auth-form">
-      <span className="auth-wordmark">STEP.</span>
+      <span className="auth-wordmark">
+        <Wordmark />
+      </span>
       <span className="eyebrow">ЛИЧНЫЙ КАБИНЕТ</span>
       <h2>{register ? "Создать аккаунт" : "Войти в аккаунт"}</h2>
       <p>

@@ -1,50 +1,67 @@
-import React, { FormEvent, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useStore } from "../state/StoreProvider";
 import Icon from "./Icon";
 import { useReducedMotion } from "../hooks/useOrbitSpring";
+import { Wordmark } from "./ShowroomArt";
+import StoreSearch from "./StoreSearch";
 
 export function Header() {
-  const { user, favorites, cart, setCartOpen, setAuthOpen } = useStore();
-  const [menu, setMenu] = useState(false);
-  const [search, setSearch] = useState("");
+  const { shop, user, favorites, cart, setCartOpen, setAuthOpen } = useStore();
+  const [panel, setPanel] = useState<"search" | "menu" | null>(null);
   const navigate = useNavigate();
-  const location = useLocation();
-  useEffect(() => {
-    setMenu(false);
-  }, [location.pathname, location.search]);
-  const submit = (event: FormEvent) => {
-    event.preventDefault();
-    navigate(`/catalog?q=${encodeURIComponent(search.trim())}`);
-    setMenu(false);
-  };
-  const openSearch = () => {
-    setMenu(true);
-    setTimeout(() => document.getElementById("header-search")?.focus(), 0);
-  };
+  const { pathname, search } = useLocation();
+  const query = new URLSearchParams(search);
+  const current =
+    pathname !== "/catalog"
+      ? ""
+      : query.has("sale")
+        ? "sale"
+        : query.get("gender") || "all";
+  useEffect(() => setPanel(null), [pathname, search]);
   const count = cart.reduce((sum, line) => sum + line.quantity, 0);
   return (
-    <header
-      className={`site-header ${location.pathname === "/" ? "header-home" : ""}`}
-    >
+    <header className={`site-header ${pathname === "/" ? "header-home" : ""}`}>
       <div className="container header-main">
         <button
           className="icon-button mobile-menu"
           aria-label="Меню"
-          aria-expanded={menu}
-          aria-controls="site-menu"
-          onClick={() => setMenu(!menu)}
+          aria-expanded={panel === "menu"}
+          aria-haspopup="dialog"
+          onClick={() => setPanel("menu")}
         >
-          <Icon name={menu ? "close" : "menu"} />
+          <Icon name="menu" />
         </button>
-        <nav className="desktop-nav" aria-label="Основная навигация">
-          <NavLink to="/catalog">Каталог</NavLink>
-          <Link to="/catalog?gender=women">Женщинам</Link>
-          <Link to="/catalog?gender=men">Мужчинам</Link>
-        </nav>
         <Link to="/" className="logo" aria-label="STEP — на главную">
-          STEP
+          <Wordmark />
         </Link>
+        <nav className="desktop-nav" aria-label="Основная навигация">
+          {[
+            ["all", "/catalog", "Каталог"],
+            ["women", "/catalog?gender=women", "Женщинам"],
+            ["men", "/catalog?gender=men", "Мужчинам"],
+            ["sale", "/catalog?sale=1", "Скидки"],
+          ].map(([id, to, label]) => (
+            <Link
+              key={id}
+              to={to}
+              aria-current={current === id ? "page" : undefined}
+              className={id === "sale" ? "nav-sale" : undefined}
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
+        {shop.preview && (
+          <button
+            className="demo-trigger"
+            aria-haspopup="dialog"
+            onClick={() => setAuthOpen(true)}
+            title="Выбрать роль или сбросить демо"
+          >
+            Демо
+          </button>
+        )}
         <div className="header-actions">
           {user?.role === "admin" && (
             <Link className="header-admin" to="/admin">
@@ -54,91 +71,58 @@ export function Header() {
           <button
             className="icon-button"
             aria-label="Поиск"
-            aria-expanded={menu}
-            aria-controls="site-menu"
-            onClick={openSearch}
+            aria-expanded={panel === "search"}
+            aria-haspopup="dialog"
+            onClick={() => setPanel("search")}
           >
-            <Icon name="search" size={20} />
-          </button>
-          <button
-            className={`icon-button ${user ? "signed-in" : ""}`}
-            aria-label="Личный кабинет"
-            onClick={() => (user ? navigate("/account") : setAuthOpen(true))}
-          >
-            <Icon name="user" size={20} />
+            <Icon name="search" size={23} />
           </button>
           <Link
             className="icon-button header-favorite"
             to="/favorites"
             aria-label={`Избранное, ${favorites.length}`}
           >
-            <Icon name="heart" size={20} />
+            <Icon name="heart" size={22} />
             {favorites.length > 0 && (
-              <span className="count small-count">{favorites.length}</span>
+              <span key={favorites.length} className="count small-count">
+                {favorites.length}
+              </span>
             )}
           </Link>
+          <button
+            className={`icon-button ${user ? "signed-in" : ""}`}
+            aria-label="Личный кабинет"
+            onClick={() => (user ? navigate("/account") : setAuthOpen(true))}
+          >
+            <Icon name="user" size={22} />
+          </button>
           <button
             className="bag-button"
             onClick={() => setCartOpen(true)}
             aria-label={`Корзина, ${count} товаров`}
           >
-            <Icon name="bag" size={20} />
+            <Icon name="bag" size={19} />
+            <span className="bag-label">Корзина</span>
             <span key={count} className="count bag-count">
               {count}
             </span>
           </button>
         </div>
       </div>
-      {menu && (
-        <div
-          id="site-menu"
-          className="header-secondary menu-is-open"
-          onKeyDown={(event) => {
-            if (event.key === "Escape") setMenu(false);
-          }}
-        >
-          <div className="container secondary-inner">
-            <nav aria-label="Категории">
-              <Link to="/catalog">Все вещи</Link>
-              <Link to="/catalog?category=sneakers">Кроссовки</Link>
-              <Link to="/catalog?category=shoes">Обувь</Link>
-              <Link to="/catalog?category=clothing">Одежда</Link>
-              <Link to="/catalog?category=accessories">Аксессуары</Link>
-              <Link to="/favorites">Избранное</Link>
-              {user?.role === "admin" && <Link to="/admin">Админка</Link>}
-            </nav>
-            <form className="header-search" onSubmit={submit}>
-              <input
-                id="header-search"
-                aria-label="Поиск по каталогу"
-                placeholder="Название, бренд или цвет"
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-              />
-              <button aria-label="Искать" type="submit">
-                <Icon name="arrow" size={19} />
-              </button>
-            </form>
-            <button
-              className="icon-button close-menu"
-              aria-label="Закрыть меню"
-              onClick={() => setMenu(false)}
-            >
-              <Icon name="close" size={18} />
-            </button>
-          </div>
-        </div>
+      {panel && (
+        <StoreSearch menu={panel === "menu"} close={() => setPanel(null)} />
       )}
     </header>
   );
 }
+
 export function Footer() {
   const reduced = useReducedMotion();
   return (
     <footer className="shop-footer">
       <div className="container">
         <div className="footer-directory">
-          <span className="eyebrow">EXPLORE STEP</span>
+          <span className="eyebrow">Покупателям</span>
           <nav aria-label="Навигация в футере">
             {[
               ["/catalog", "Каталог"],
@@ -156,12 +140,12 @@ export function Footer() {
         </div>
         <div className="footer-signature">
           <Link className="footer-wordmark" to="/" aria-label="STEP — главная">
-            STEP<span>.</span>
+            <Wordmark />
           </Link>
           <div>
             <span>
-              FOOTWEAR
-              <br />& EVERYDAY ESSENTIALS
+              Обувь, одежда
+              <br />и аксессуары
             </span>
             <button
               className="footer-top"

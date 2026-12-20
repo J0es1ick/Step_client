@@ -123,3 +123,140 @@
 .toast svg {
   color: #ff9e84;
 }
+.search-modal {
+  width: min(650px, calc(100% - 24px));
+  padding: 34px;
+  max-width: none;
+  max-height: min(86dvh, 780px);
+  overscroll-behavior: contain;
+}
+.search-modal h2 {
+  margin-bottom: 20px;
+  font-size: 32px;
+}
+.lookup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 8px 7px 19px;
+  background: #f3f4f1;
+  border-radius: 32px;
+  border: 1px solid transparent;
+  transition:
+    box-shadow 0.3s,
+    border-color 0.3s;
+}
+.lookup:focus-within {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 4px #1819160a;
+}
+.lookup input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  font-size: 16px;
+}
+.lookup button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #e8e8e5;
+}
+.lookup button:last-child {
+  color: white;
+  background: var(--ink);
+}
+.lookup button:hover {
+  background: var(--signal);
+  color: white;
+}
+.lookup-nav {
+  display: grid;
+  margin-top: 12px;
+}
+.lookup-nav a,
+.lookup-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  animation: studio-arrive 0.42s var(--ease-out) both;
+}
+.lookup-nav a:hover,
+.lookup-item:hover {
+  color: var(--accent);
+}
+.lookup-results p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 22px 0 8px;
+}
+.lookup-item {
+  gap: 16px;
+  text-align: left;
+  padding: 10px 0;
+}
+.lookup-item small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 500;
+  margin-top: 3px;
+}
+.lookup-art {
+  width: 64px;
+  height: 60px;
+  flex-shrink: 0;
+  display: block;
+  padding: 5px;
+  border-radius: 13px;
+  background: #f1f1ee;
+  transition: transform 0.55s var(--ease-out);
+}
+.lookup-item:hover .lookup-art {
+  transform: rotate(-5deg) scale(1.05);
+}
+.lookup-item strong {
+  margin-left: auto;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.lookup-results .button {
+  width: 100%;
+  margin-top: 22px;
+}
+@media (max-width: 760px) {
+  .search-modal {
+    padding: 24px 20px;
+    max-height: 90dvh;
+  }
+  .search-modal h2 {
+    font-size: 27px;
+  }
+  .lookup {
+    gap: 6px;
+    padding-left: 13px;
+  }
+  .lookup input::placeholder {
+    font-size: 13px;
+  }
+  .lookup-item {
+    gap: 10px;
+    font-size: 13px;
+  }
+  .lookup-art {
+    width: 48px;
+    height: 50px;
+  }
+  .lookup-item strong {
+    font-size: 12px;
+  }
+}

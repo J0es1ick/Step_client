@@ -1,5 +1,19 @@
 import React from "react";
 const paths: Record<string, React.ReactNode> = {
+  sneaker: (
+    <>
+      <path d="M2 14v4c0 .7.4 1 1 1h18a1 1 0 0 0 1-1v-1c0-2-1.6-3.1-4-3.7l-4.1-1.1L8.7 6.6c-.5-.6-1.2-.5-1.4.3L6.7 9C5 10 4 9.5 2.8 9L2 14Zm0 2h20M10 9l-2 2m4 0-2 2" />
+    </>
+  ),
+  shirt: (
+    <path d="m8 3-6 3.5L4 12l3-1.5V21h10V10.5l3 1.5 2-5.5L16 3a4 4 0 0 1-8 0Z" />
+  ),
+  pack: (
+    <>
+      <rect x="4" y="5" width="16" height="17" rx="5" />
+      <path d="M9 5V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1M8 11h8m-8 4h8v4H8z" />
+    </>
+  ),
   home: <path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3V10Z" />,
   pause: <path d="M8 5v14M16 5v14" />,
   play: <path d="m7 4 13 8-13 8V4Z" />,

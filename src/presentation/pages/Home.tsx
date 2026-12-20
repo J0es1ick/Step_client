@@ -1,16 +1,14 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import Icon from "../components/Icon";
-import ProductCard, { ProductsState } from "../components/ProductCard";
+import { ProductGrid, ProductsState } from "../components/ProductCard";
 import Showcase from "../components/Showcase";
-import { OrbitArtwork } from "../components/ProductArtwork";
+import { assetUrl } from "../assets";
 import { useStore } from "../state/StoreProvider";
 
 export default function Home() {
   const { products, loading, error } = useStore();
   const [tab, setTab] = useState("all");
-  const apparel = products.find((p) => p.category === "clothing");
-  const accessory = products.find((p) => p.category === "accessories");
   const featured = products
     .filter((p) => tab === "all" || p.category === tab)
     .slice(0, 4);
@@ -25,39 +23,32 @@ export default function Home() {
           aria-labelledby="selection-title"
         >
           <div className="selection-heading">
-            <div>
-              <span className="eyebrow">SELECTED / 01</span>
-              <h2 id="selection-title">В фокусе</h2>
-            </div>
+            <h2 id="selection-title">В фокусе</h2>
             <Link to="/catalog" className="text-link">
-              Все модели <Icon name="diagonal" size={19} />
+              Весь каталог <Icon name="diagonal" size={19} />
             </Link>
-          </div>
-          <div className="selection-tabs" aria-label="Подборка товаров">
-            {[
-              ["all", "Все"],
-              ["sneakers", "Кроссовки"],
-              ["clothing", "Одежда"],
-              ["accessories", "Аксессуары"],
-            ].map(([id, label]) => (
-              <button
-                key={id}
-                className={tab === id ? "active" : ""}
-                aria-pressed={tab === id}
-                onClick={() => setTab(id)}
-              >
-                {label}
-              </button>
-            ))}
+            <div className="selection-tabs" aria-label="Подборка товаров">
+              {[
+                ["all", "Все"],
+                ["sneakers", "Кроссовки"],
+                ["clothing", "Одежда"],
+                ["accessories", "Аксессуары"],
+              ].map(([id, label]) => (
+                <button
+                  key={id}
+                  className={tab === id ? "active" : ""}
+                  aria-pressed={tab === id}
+                  onClick={() => setTab(id)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
           </div>
           {loading || error ? (
             <ProductsState />
           ) : featured.length ? (
-            <div className="product-grid">
-              {featured.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
+            <ProductGrid products={featured} />
           ) : (
             <p className="muted">В этой подборке пока нет товаров.</p>
           )}
@@ -66,51 +57,27 @@ export default function Home() {
           className="collection-stories"
           aria-label="Коллекции одежды и аксессуаров"
         >
-          <Link
-            to="/catalog?category=clothing"
-            className="collection-story apparel-story"
-          >
-            <div className="collection-story-heading">
-              <span className="eyebrow">THE SOFT COLLECTION / 02</span>
-              <h2>
-                Свободная
-                <br />
-                форма.
-              </h2>
-              <p>
-                Объёмные силуэты.
-                <br />
-                Мягкий хлопок.
-              </p>
-            </div>
-            <div className="collection-story-art" aria-hidden="true">
-              {apparel && <OrbitArtwork product={apparel} />}
-            </div>
-            <span className="collection-story-link">
-              Смотреть одежду{" "}
+          {[
+            ["clothing", "Одежда"],
+            ["accessories", "Аксессуары"],
+          ].map(([id, title]) => (
+            <Link
+              key={id}
+              to={`/catalog?category=${id}`}
+              className={`collection-story story-${id}`}
+            >
+              <img
+                src={assetUrl("/media/step-lookbook.png")}
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <h2>{title}</h2>
               <span>
-                <Icon name="arrow" size={22} />
+                <Icon name="diagonal" size={24} />
               </span>
-            </span>
-          </Link>
-          <Link
-            to="/catalog?category=accessories"
-            className="collection-story accessory-story"
-          >
-            <div className="collection-story-heading">
-              <span className="eyebrow">DAILY OBJECTS / 03</span>
-              <h2>Всё с собой.</h2>
-            </div>
-            <div className="collection-story-art" aria-hidden="true">
-              {accessory && <OrbitArtwork product={accessory} />}
-            </div>
-            <span className="collection-story-link">
-              Аксессуары{" "}
-              <span>
-                <Icon name="arrow" size={22} />
-              </span>
-            </span>
-          </Link>
+            </Link>
+          ))}
         </section>
         <nav className="shopping-guide" aria-label="Информация о покупке">
           <Link to="/info/delivery">

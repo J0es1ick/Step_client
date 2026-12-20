@@ -4,7 +4,6 @@ import { Route, Routes, useLocation } from "react-router-dom";
 import { Preferences } from "../application/ports/preferences";
 import { ShopGateway } from "../application/ports/shop-gateway";
 import AuthModal from "../presentation/components/Auth";
-import DemoBanner from "../presentation/components/DemoBanner";
 import Icon from "../presentation/components/Icon";
 import {
   Empty,
@@ -53,7 +52,6 @@ function ShopRoutes() {
       >
         К содержимому
       </a>
-      <DemoBanner />
       <Header />
       <main id="main" tabIndex={-1}>
         <Routes>

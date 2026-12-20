@@ -22,10 +22,6 @@
     translate: none;
   }
 }
-.showroom-heading,
-.showroom-editorial > :not(.editorial-watermark) {
-  animation: studio-arrive 0.8s var(--ease-out) both;
-}
 @keyframes studio-arrive {
   from {
     opacity: 0;
@@ -65,6 +61,7 @@
     transform: scale(1);
   }
 }
+.heading-count,
 .bag-count,
 .quantity-value,
 .mobile-dock b {
@@ -160,9 +157,7 @@
     opacity: 0;
   }
 }
-.header-secondary {
-  animation: studio-arrive 0.4s var(--ease-out);
-}
+
 .order-success .success-icon {
   animation: success-confirm 0.8s var(--ease-out);
 }
@@ -182,6 +177,88 @@
 .account-panel > form,
 .account-panel > .order-list {
   animation: studio-arrive 0.5s var(--ease-out);
+}
+
+/* Keep press scaling independent of the transforms used for hover and sorting. */
+:is(
+  button:enabled:not(.orbit-item, .gallery-main, .button, .icon-button),
+  .showcase-cta,
+  .desktop-nav a,
+  .text-link
+):active {
+  scale: 0.94;
+  transition-duration: 0.09s;
+}
+.bag-flight {
+  position: fixed;
+  z-index: 500;
+  pointer-events: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--signal);
+  color: white;
+  box-shadow: 0 6px 16px #db381344;
+}
+.stock-note,
+.product-title-copy,
+.product-info > .color-choice,
+.product-info > .size-selector,
+.purchase-price strong,
+.catalog-toolbar {
+  animation: studio-arrive 0.55s var(--ease-out);
+}
+.size-selector.has-error {
+  animation: need-size 0.38s ease-in-out;
+}
+@keyframes need-size {
+  25%,
+  75% {
+    translate: -4px;
+  }
+  50% {
+    translate: 4px;
+  }
+}
+.size-selector button:not(:disabled):hover {
+  translate: 0 -2px;
+}
+.filter-sheet[open] {
+  animation: sheet-up 0.55s var(--ease-out) both;
+}
+.filter-sheet.is-closing {
+  animation: sheet-down 0.22s ease-in both;
+}
+@keyframes sheet-up {
+  from {
+    translate: 0 100%;
+  }
+}
+@keyframes sheet-down {
+  to {
+    translate: 0 100%;
+  }
+}
+@media (max-width: 760px) {
+  .modal-wide[open],
+  .search-modal[open] {
+    animation: sheet-up 0.54s var(--ease-out) both;
+  }
+  .modal-wide.is-closing,
+  .search-modal.is-closing {
+    animation: sheet-down 0.22s ease-in both;
+  }
+}
+.page-content,
+.quick-detail {
+  animation: page-in 0.4s ease;
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   html {

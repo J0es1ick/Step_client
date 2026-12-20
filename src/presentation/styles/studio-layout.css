@@ -1,9 +1,11 @@
-/* A navigation index and a typographic signature replace the promotional footer. */
 .shop-footer {
-  background: #ededf0;
-  color: var(--ink);
-  padding-top: 40px;
-  border-top: 1px solid #e5e5e9;
+  background: var(--ink);
+  color: #fafaf9;
+  padding-top: 42px;
+  --footer-line: #ffffff24;
+}
+.shop-footer .eyebrow {
+  color: #bfc0bc;
 }
 .footer-directory > .eyebrow {
   display: block;
@@ -12,7 +14,7 @@
 .footer-directory nav {
   display: grid;
   grid-template-columns: 0.8fr 1.3fr 0.8fr 0.8fr 1fr;
-  border-block: 1px solid #d9d9de;
+  border-block: 1px solid var(--footer-line);
 }
 .footer-directory a {
   display: flex;
@@ -20,17 +22,17 @@
   justify-content: space-between;
   gap: 12px;
   padding: 22px 18px;
-  font-size: 13px;
+  font-size: 14px;
 }
 .footer-directory a + a {
-  border-left: 1px solid #d9d9de;
+  border-left: 1px solid var(--footer-line);
 }
 .footer-directory a:hover {
-  background: white;
+  background: #ffffff0d;
 }
 .footer-directory a svg {
   width: 16px;
-  color: #8b8c94;
+  color: #afafad;
   transition: translate 0.4s;
 }
 .footer-directory a:hover svg {
@@ -45,14 +47,8 @@
   padding-block: 40px 34px;
 }
 .footer-wordmark {
-  font-size: clamp(110px, 17vw, 245px);
-  letter-spacing: -0.085em;
-  font-weight: 800;
-  font-style: italic;
-  line-height: 0.8;
-}
-.footer-wordmark span {
-  color: var(--accent);
+  display: block;
+  width: min(42%, 480px);
 }
 .footer-signature > div {
   display: flex;
@@ -63,14 +59,14 @@
   font-size: 10px;
   letter-spacing: 0.08em;
   line-height: 1.7;
-  color: #8a8b93;
+  color: #c1c2be;
 }
 .footer-top {
   width: 62px;
   height: 62px;
   border-radius: 50%;
-  background: var(--ink);
-  color: white;
+  background: white;
+  color: var(--ink);
   display: grid;
   place-items: center;
 }
@@ -86,32 +82,51 @@
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  border-top: 1px solid #d9d9de;
+  border-top: 1px solid var(--footer-line);
   padding-block: 22px;
-  font-size: 9px;
-  color: #898a92;
+  font-size: 12px;
+  color: #b5b6b2;
 }
 .footer-legal a:hover {
-  color: var(--ink);
+  color: white;
 }
 .auth-wordmark {
   display: block;
-  font-size: 24px;
-  font-weight: 800;
-  font-style: italic;
-  letter-spacing: -0.07em;
+  width: 84px;
   margin-bottom: 22px;
 }
 :root {
-  --mobile-header-height: 56px;
-  --demo-strip-height: 0px;
+  --mobile-header-height: 68px;
   --dock-clearance: max(88px, calc(76px + env(safe-area-inset-bottom)));
 }
-body:has(.demo-banner) {
-  --demo-strip-height: 30px;
+.page-heading h1,
+.drawer-heading h2,
+.panel-heading h2,
+.account-welcome h1 {
+  font-weight: 750;
+  letter-spacing: -0.055em;
+  overflow-wrap: anywhere;
 }
-.demo-banner strong {
-  white-space: nowrap;
+.page-heading .eyebrow,
+.drawer-heading h2,
+.order-summary .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.page-heading .eyebrow::before,
+.drawer-heading h2::before,
+.order-summary .eyebrow::before {
+  content: "";
+  width: 20px;
+  height: 11px;
+  transform: skewX(-22deg);
+  margin-left: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--signal) 0 5px,
+    transparent 5px 7.5px
+  );
 }
 .catalog-search {
   display: flex;
@@ -163,44 +178,6 @@ body:has(.demo-banner) {
   .header-main {
     height: var(--mobile-header-height);
   }
-  .demo-banner {
-    height: var(--demo-strip-height);
-    padding: 0 16px;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 5px;
-    font-size: 8px;
-    overflow: hidden;
-  }
-  .demo-banner > span {
-    font-size: 8px;
-  }
-  .demo-banner strong {
-    display: inline;
-    margin: 0;
-    font-size: 8px;
-    letter-spacing: 0.12em;
-  }
-  .demo-banner strong::after {
-    content: none;
-  }
-  .demo-description {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  .demo-banner > div {
-    gap: 5px;
-  }
-  .demo-banner button {
-    padding: 4px 8px;
-    font-size: 8px;
-  }
   .mobile-dock {
     height: 61px;
     padding: 6px;
@@ -211,19 +188,54 @@ body:has(.demo-banner) {
     border-radius: 18px;
   }
   .mobile-dock span {
-    font-size: 7px;
+    font-size: 9px;
+  }
+  .catalog-page .breadcrumbs,
+  .catalog-page .page-heading .eyebrow {
+    display: none;
   }
   .catalog-page .page-heading {
-    display: block;
-    margin-block: 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    margin-block: 0 14px;
+    gap: 14px 10px;
   }
-  .catalog-heading-tools {
-    margin-top: 20px;
-    display: flex;
-    flex-direction: column-reverse;
-    align-items: stretch;
-    gap: 12px;
+  .catalog-page .page-heading h1 {
+    margin: 0;
+    font-size: 32px;
   }
+  .catalog-page .catalog-toolbar {
+    gap: 10px;
+    padding-bottom: 14px;
+    margin-bottom: 17px;
+  }
+  .catalog-page .catalog-search {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .catalog-page .catalog-heading-tools .catalog-count {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    font-size: 11px;
+    white-space: normal;
+    text-align: right;
+  }
+  .catalog-count span {
+    display: none;
+  }
+  .catalog-count strong {
+    font-size: 14px;
+    border-radius: 18px;
+    background: var(--soft);
+    color: var(--ink);
+    padding: 6px 12px;
+  }
+  .catalog-page .catalog-heading-tools {
+    display: contents;
+  }
+
   .catalog-heading-tools .catalog-count {
     font-size: 10px;
   }
@@ -250,8 +262,8 @@ body:has(.demo-banner) {
   }
   .footer-directory a {
     padding: 17px 0;
-    font-size: 11px;
-    border-bottom: 1px solid #d9d9de;
+    font-size: 12px;
+    border-bottom: 1px solid var(--footer-line);
   }
   .footer-directory a + a {
     border-left: 0;
@@ -261,7 +273,7 @@ body:has(.demo-banner) {
   }
   .footer-directory a:nth-child(even) {
     padding-left: 18px;
-    border-left: 1px solid #d9d9de;
+    border-left: 1px solid var(--footer-line);
   }
   .footer-directory a:last-child {
     grid-column: 1/-1;
@@ -274,7 +286,7 @@ body:has(.demo-banner) {
     gap: 15px;
   }
   .footer-wordmark {
-    font-size: clamp(85px, 25vw, 130px);
+    width: 48%;
   }
   .footer-signature > div > span {
     display: none;
@@ -287,7 +299,7 @@ body:has(.demo-banner) {
     width: 20px;
   }
   .footer-legal {
-    font-size: 8px;
+    font-size: 10px;
     gap: 10px;
     padding-block: 16px 0;
   }

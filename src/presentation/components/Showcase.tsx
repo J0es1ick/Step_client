@@ -10,64 +10,78 @@ import {
 import { useStore } from "../state/StoreProvider";
 import Icon from "./Icon";
 import { OrbitArtwork } from "./ProductArtwork";
+import { TrackArtwork } from "./ShowroomArt";
 
-type Selection = "accessories" | "clothing" | "sneakers" | "shoes";
-const categoryOptions: { id: Selection; label: string }[] = [
-  { id: "shoes", label: "ОБУВЬ" },
-  { id: "sneakers", label: "КРОССОВКИ" },
-  { id: "clothing", label: "ОДЕЖДА" },
-  { id: "accessories", label: "АКСЕССУАРЫ" },
-];
+const categoryOptions = [
+  { id: "shoes", label: "Обувь", icon: "sneaker" },
+  { id: "clothing", label: "Одежда", icon: "shirt" },
+  { id: "accessories", label: "Аксессуары", icon: "pack" },
+] as const;
+type Selection = (typeof categoryOptions)[number]["id"];
+const number = (value: number) => String(value).padStart(2, "0");
+const rotationMs = 10500;
 
 function ProductCaption({
   product,
-  reduced,
+  favorite,
+  onFavorite,
 }: {
   product: Product;
-  reduced: boolean;
+  favorite: boolean;
+  onFavorite?: (id: string) => void;
 }) {
-  const last = useRef(product);
-  const [previous, setPrevious] = useState<Product | null>(null);
-  useEffect(() => {
-    if (last.current.id === product.id) return;
-    setPrevious(reduced ? null : last.current);
-    last.current = product;
-    const timeout = window.setTimeout(() => setPrevious(null), 550);
-    return () => window.clearTimeout(timeout);
-  }, [product, reduced]);
+  const name = product.name.trim();
+  const compact =
+    name.length > 18 ||
+    name.split(/\s+/).length > 2 ||
+    name.split(/\s+/).some((word) => word.length > 8);
   return (
     <div className="orbit-caption">
-      <div className="caption-stack">
-        {previous && (
-          <div
-            className="caption-leaving"
-            key={`old-${previous.id}`}
-            aria-hidden="true"
-          >
-            <span>{previous.brand}</span>
-            <div className="orbit-name">{previous.name}</div>
-            <p>
-              <span className="orbit-color">{previous.color}</span>
-              <strong>{money(previous.price)}</strong>
-            </p>
-          </div>
-        )}
-        <div className="caption-entering" key={product.id}>
-          <span>{product.brand}</span>
-          <h1 className="orbit-name">{product.name}</h1>
-          <p>
-            <span className="orbit-color">{product.color}</span>
-            <strong>{money(product.price)}</strong>
-          </p>
+      <div className="caption-copy" key={product.id}>
+        <div className="orbit-kicker">
+          <span className="speed-mark" aria-hidden="true" />
+          {product.brand}
+          <span className="kicker-divider" />
+          {product.badge || "Коллекция"}
+        </div>
+        <h1 className={`orbit-name${compact ? " long-name" : ""}`} title={name}>
+          {name.split(/\s+/).map((word, i) => (
+            <React.Fragment key={i}>
+              {i > 0 && " "}
+              <span>{word}</span>
+            </React.Fragment>
+          ))}
+        </h1>
+        <div className="orbit-variant">
+          <i style={{ backgroundColor: product.colorHex }} />
+          <span>{product.color}</span>
+        </div>
+        <div className="orbit-price">
+          <strong>{money(product.price)}</strong>
+          {product.oldPrice && <del>{money(product.oldPrice)}</del>}
         </div>
       </div>
-      <Link
-        className="showcase-cta"
-        aria-label="Смотреть модель"
-        to={`/product/${product.id}`}
-      >
-        <span>К модели</span> <Icon name="arrow" size={18} />
-      </Link>
+      <div className="orbit-actions">
+        <Link
+          className="showcase-cta"
+          aria-label="Смотреть модель"
+          to={`/product/${product.id}`}
+        >
+          Смотреть модель <Icon name="diagonal" size={21} />
+        </Link>
+        {onFavorite && (
+          <button
+            className={`save-product orbit-save ${favorite ? "is-favorite" : ""}`}
+            aria-label={
+              favorite ? "Убрать из избранного" : "Добавить в избранное"
+            }
+            aria-pressed={favorite}
+            onClick={() => onFavorite(product.id)}
+          >
+            <Icon name="heart" size={22} />
+          </button>
+        )}
+      </div>
     </div>
   );
 }
@@ -77,19 +91,52 @@ export function OrbitCollection({
   motion,
   reduced,
   onPreview,
+  favorites = [],
+  onFavorite,
+  onToggleMotion,
 }: {
   products: Product[];
   motion: boolean;
   reduced: boolean;
   onPreview: (product: Product) => void;
+  favorites?: string[];
+  onFavorite?: (id: string) => void;
+  onToggleMotion?: () => void;
 }) {
   const { position, sway, current, target, dragTo, animateTo } =
     useOrbitSpring(reduced);
   const [active, setActive] = useState(0);
-  const [interacted, setInteracted] = useState(false);
+  const [dragging, setDragging] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
-  const [dragging, setDragging] = useState(false);
+  const [visible, setVisible] = useState(true);
+  const surface = useRef<HTMLDivElement>(null);
+  const count = products.length;
+  const selected = wrapIndex(active, count);
+  const product = products[selected];
+  const playing = motion && !reduced && count > 1;
+  const running = playing && visible && !hovered && !dragging && !focused;
+  const goTo = (next: number) => {
+    const value = Math.round(next);
+    setActive(wrapIndex(value, count));
+    animateTo(value);
+  };
+  const nextProduct = (direction: number) =>
+    goTo(Math.round(target.current) + direction);
+  const selectProduct = (index: number) => {
+    const from = Math.round(target.current);
+    const delta = wrapIndex(index - from, count);
+    goTo(from + (delta > count / 2 ? delta - count : delta));
+  };
+  useEffect(() => {
+    const element = surface.current;
+    if (!element || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) =>
+      setVisible(entry.isIntersecting),
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
   const pointer = useRef<{
     id: number;
     x: number;
@@ -100,41 +147,9 @@ export function OrbitCollection({
     stepWidth: number;
   } | null>(null);
   const suppressClick = useRef(false);
-  const count = products.length;
-  const product = products[wrapIndex(active, count)];
-  const goTo = (next: number, manual = true) => {
-    const value = Math.round(next);
-    setActive(wrapIndex(value, count));
-    animateTo(value);
-    if (manual) setInteracted(true);
-  };
-  const nextProduct = (direction: number) =>
-    goTo(Math.round(target.current) + direction);
-  const selectProduct = (index: number) => {
-    if (suppressClick.current) return;
-    if (index === active) {
-      onPreview(product);
-      setInteracted(true);
-      return;
-    }
-    let distance = wrapIndex(
-      index - wrapIndex(Math.round(target.current), count),
-      count,
-    );
-    if (distance > count / 2) distance -= count;
-    goTo(Math.round(target.current) + distance);
-  };
-  useEffect(() => {
-    if (!motion || reduced || interacted || hovered || focused || count < 2)
-      return;
-    const timer = window.setInterval(() => {
-      if (!document.hidden) goTo(Math.round(target.current) + 1, false);
-    }, 6500);
-    return () => window.clearInterval(timer);
-  }, [motion, reduced, interacted, hovered, focused, count]);
   const pointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (event.button !== 0 || count < 2) return;
     suppressClick.current = false;
+    if (event.button !== 0 || count < 2) return;
     pointer.current = {
       id: event.pointerId,
       x: event.clientX,
@@ -142,7 +157,7 @@ export function OrbitCollection({
       position: current.current,
       lastX: event.clientX,
       moved: false,
-      stepWidth: event.currentTarget.clientWidth < 600 ? 135 : 200,
+      stepWidth: event.currentTarget.clientWidth < 600 ? 190 : 315,
     };
   };
   const pointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
@@ -159,7 +174,7 @@ export function OrbitCollection({
       start.moved = true;
       event.currentTarget.setPointerCapture(event.pointerId);
       setDragging(true);
-      setInteracted(true);
+
       suppressClick.current = true;
     }
     start.lastX = event.clientX;
@@ -182,18 +197,50 @@ export function OrbitCollection({
       goTo(Math.round(start.position) + steps);
     }
   };
+  const trackPointer = (event: React.PointerEvent<HTMLDivElement>) => {
+    pointerMove(event);
+    if (reduced || event.pointerType !== "mouse" || pointer.current || !motion)
+      return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    event.currentTarget.style.setProperty("--tilt", `${x * 9}deg`);
+    event.currentTarget.style.setProperty("--lift", `${y * 22}px`);
+    event.currentTarget.style.setProperty("--drift", `${x * 28}px`);
+  };
+  const resetPointer = (event: React.PointerEvent<HTMLDivElement>) => {
+    event.currentTarget.style.removeProperty("--tilt");
+    event.currentTarget.style.removeProperty("--lift");
+    event.currentTarget.style.removeProperty("--drift");
+  };
   if (!product) return null;
   return (
     <div
-      className="orbit-collection"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onFocusCapture={() => setFocused(true)}
-      onBlurCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget))
-          setFocused(false);
+      ref={surface}
+      className={`orbit-collection ${!visible || !motion || reduced ? "motion-paused" : ""}`}
+      style={
+        {
+          "--product-tone": product.colorHex,
+          "--rotation-time": `${rotationMs}ms`,
+        } as React.CSSProperties
+      }
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") setHovered(true);
       }}
+      onPointerLeave={() => setHovered(false)}
+      onFocusCapture={(event) =>
+        setFocused(event.target.matches(":focus-visible"))
+      }
+      onBlurCapture={() => setFocused(false)}
     >
+      <div className="track-wrap" key={product.id} aria-hidden="true">
+        <TrackArtwork />
+      </div>
+      <ProductCaption
+        product={product}
+        favorite={favorites.includes(product.id)}
+        onFavorite={onFavorite}
+      />
       <div
         className={`orbit-stage ${dragging ? "is-dragging" : ""}`}
         role="group"
@@ -201,7 +248,8 @@ export function OrbitCollection({
         aria-label="Круговая витрина товаров. Листайте стрелками или перетаскиванием"
         tabIndex={0}
         onPointerDown={pointerDown}
-        onPointerMove={pointerMove}
+        onPointerMove={trackPointer}
+        onPointerLeave={resetPointer}
         onPointerUp={pointerUp}
         onPointerCancel={pointerUp}
         onDragStart={(event) => event.preventDefault()}
@@ -212,69 +260,64 @@ export function OrbitCollection({
           }
           if (event.key === "Home" || event.key === "End") {
             event.preventDefault();
-            goTo(event.key === "Home" ? 0 : count - 1);
+            selectProduct(event.key === "Home" ? 0 : count - 1);
           }
         }}
       >
-        <div className="orbit-plane" aria-hidden="true" />
+        <span className="orbit-floor" aria-hidden="true" />
         {products.map((item, index) => {
-          const angle = ((index - position) * Math.PI * 2) / count;
-          const depth = (Math.cos(angle) + 1) / 2;
+          // Project the circular track onto the stage. Only its near arc is in focus.
+          const distance =
+            wrapIndex(index - position + count / 2, count) - count / 2;
+          const angle = (distance * Math.PI) / 2;
           const x = Math.sin(angle);
-          const scale = 0.42 + depth * 0.58;
+          const depth = Math.max(0, Math.cos(angle));
+          const opacity = Math.min(1, depth * 1.5);
+          const front = index === selected;
           return (
-            <React.Fragment key={item.id}>
+            <button
+              type="button"
+              key={item.id}
+              className={`orbit-item ${front ? "is-active" : ""}`}
+              data-category={item.category}
+              tabIndex={front ? 0 : -1}
+              aria-hidden={!front}
+              aria-label={`Быстрый просмотр: ${item.name}`}
+              onClick={(event) => {
+                if (!suppressClick.current || event.detail === 0)
+                  onPreview(item);
+                suppressClick.current = false;
+              }}
+              style={{
+                transform: `translate3d(${x * 61}%,${(1 - depth) * 38}%,0) scale(${0.25 + 0.75 * depth}) rotate(${x * 23}deg)`,
+                visibility: Math.abs(distance) >= 1 ? "hidden" : "visible",
+                opacity,
+                zIndex: Math.round(depth * 100),
+              }}
+            >
               <span
-                className={`orbit-item-shadow ${item.id === "sage-runner" ? "shadow-pair" : item.category === "sneakers" || item.category === "shoes" ? "shadow-shoe" : "shadow-object"}`}
-                aria-hidden="true"
-                style={
-                  {
-                    transform: `translateX(-50%) translateX(calc(var(--orbit-radius) * ${x})) translateY(${-45 * (1 - depth)}px) scale(${scale})`,
-                    "--orbit-depth": depth,
-                  } as React.CSSProperties
-                }
-              />
-              <button
-                type="button"
-                className={`orbit-item ${index === active ? "is-active" : ""}`}
-                data-category={item.category}
-                tabIndex={index === active ? 0 : -1}
-                aria-label={
-                  index === active
-                    ? `Быстрый просмотр: ${item.name}`
-                    : `Выбрать ${item.name}`
-                }
-                aria-current={index === active ? "true" : undefined}
-                onClick={() => selectProduct(index)}
-                style={
-                  {
-                    transform: `translate(-50%, -50%) translate3d(calc(var(--orbit-radius) * ${x}), ${-65 * (1 - depth)}px, 0) scale(${scale}) rotate(${x * -12}deg)`,
-                    "--orbit-alpha": 0.15 + Math.pow(depth, 1.65) * 0.85,
-                    "--orbit-depth": depth,
-                    filter: `blur(${(1 - depth) * 3}px)`,
-                    zIndex: Math.round(depth * 100),
-                  } as React.CSSProperties
-                }
+                className="orbit-sway"
+                style={{ transform: `rotate(${sway * 0.68}deg)` }}
               >
-                <span
-                  className="orbit-sway"
-                  style={{
-                    transform: `translateX(${sway * 0.4 * depth}px) rotate(${sway * (0.65 + depth * 0.35) * Math.cos(angle)}deg)`,
-                  }}
-                >
-                  <span
-                    className="orbit-float"
-                    style={{ animationDelay: `${-index * 1.2}s` }}
-                  >
+                <span className="orbit-float">
+                  <span className="orbit-tilt">
                     <OrbitArtwork product={item} />
                   </span>
                 </span>
-              </button>
-            </React.Fragment>
+              </span>
+            </button>
           );
         })}
+        <button
+          className="orbit-peek"
+          aria-label="Рассмотреть модель"
+          onClick={() => onPreview(product)}
+          onPointerDown={(e) => e.stopPropagation()}
+        >
+          <Icon name="plus" size={22} />
+          <span>Быстрый просмотр</span>
+        </button>
       </div>
-      <ProductCaption product={product} reduced={reduced} />
       <div className="orbit-controls" aria-label="Перелистывание товаров">
         <button
           className="orbit-arrow previous"
@@ -283,12 +326,8 @@ export function OrbitCollection({
           disabled={count < 2}
           onClick={() => nextProduct(-1)}
         >
-          <Icon name="arrow" size={20} />
+          <Icon name="arrow" size={21} />
         </button>
-        <span className="orbit-counter">
-          <strong>{String(active + 1).padStart(2, "0")}</strong>
-          <span>/ {String(count).padStart(2, "0")}</span>
-        </span>
         <button
           className="orbit-arrow"
           type="button"
@@ -296,30 +335,67 @@ export function OrbitCollection({
           disabled={count < 2}
           onClick={() => nextProduct(1)}
         >
-          <Icon name="arrow" size={20} />
+          <Icon name="arrow" size={21} />
         </button>
+        <div className="orbit-counter" aria-hidden="true">
+          <strong key={product.id}>{number(selected + 1)}</strong>
+          <span className="orbit-progress">
+            <span style={{ transform: `scaleX(${(selected + 1) / count})` }} />
+          </span>
+          <span>{number(count)}</span>
+        </div>
+        {onToggleMotion && !reduced && count > 1 && (
+          <button
+            className="motion-toggle"
+            aria-label={motion ? "Остановить анимацию" : "Включить анимацию"}
+            aria-pressed={!motion}
+            onClick={onToggleMotion}
+          >
+            <Icon
+              name={motion ? "pause" : "play"}
+              size={14}
+              strokeWidth={2.5}
+            />
+            {playing && (
+              <svg key={product.id} viewBox="0 0 36 36" aria-hidden="true">
+                <circle
+                  cx={18}
+                  cy={18}
+                  r={16}
+                  pathLength={100}
+                  style={{ animationPlayState: running ? "running" : "paused" }}
+                  onAnimationEnd={() => {
+                    if (running) nextProduct(1);
+                  }}
+                />
+              </svg>
+            )}
+          </button>
+        )}
       </div>
-      <div className="orbit-dots" aria-label="Товар в коллекции">
+      <div
+        className="orbit-rail"
+        aria-label="Товар в коллекции"
+        style={{ "--items": count } as React.CSSProperties}
+      >
         {products.map((item, index) => (
           <button
             key={item.id}
             aria-label={`Перейти к ${item.name}`}
-            aria-pressed={index === active}
-            onClick={() => {
-              let delta = wrapIndex(
-                index - wrapIndex(Math.round(target.current), count),
-                count,
-              );
-              if (delta > count / 2) delta -= count;
-              goTo(Math.round(target.current) + delta);
-            }}
-          />
+            aria-pressed={index === selected}
+            onClick={() => selectProduct(index)}
+            title={item.name}
+          >
+            <span aria-hidden="true">
+              <OrbitArtwork product={item} />
+            </span>
+          </button>
         ))}
       </div>
-      <span className="orbit-help">Потяни для вращения</span>
       <a
         className="orbit-browse"
         href="#collection"
+        aria-label="К подборке"
         onClick={(event) => {
           event.preventDefault();
           const collection = document.getElementById("collection");
@@ -327,114 +403,88 @@ export function OrbitCollection({
           collection?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
         }}
       >
-        К подборке <Icon name="arrow" size={13} />
+        <Icon name="arrow" size={18} />
       </a>
       <span
         className="sr-only"
         role="status"
-        aria-live={interacted ? "polite" : "off"}
+        aria-live={running ? "off" : "polite"}
       >
-        {active + 1} из {count}: {product.name}, {money(product.price)}
+        {selected + 1} из {count}: {product.name}, {money(product.price)}
       </span>
     </div>
   );
 }
-
 export default function Showcase() {
-  const { products, loading, error, refresh, setQuickView } = useStore();
+  const {
+    products,
+    loading,
+    error,
+    refresh,
+    setQuickView,
+    favorites,
+    toggleFavorite,
+  } = useStore();
   const [category, setCategory] = useState<Selection>("shoes");
   const [motion, setMotion] = useState(true);
   const reduced = useReducedMotion();
   const collection = products
-    .filter((product) =>
+    .filter((p) =>
       category === "shoes"
-        ? product.category === "shoes" || product.category === "sneakers"
-        : product.category === category,
+        ? p.category === "shoes" || p.category === "sneakers"
+        : p.category === category,
     )
     .slice(0, 8);
   return (
     <section
-      className={`showroom ${!motion || reduced ? "motion-paused" : ""}`}
+      className="container showroom"
       aria-label="Интерактивная коллекция STEP"
     >
-      <div className="container showroom-grid">
-        <div className="showroom-heading">
-          <div>
-            <span className="eyebrow">STEP / COLLECTION</span>
-            <h2>Новая коллекция</h2>
-          </div>
+      <nav className="showroom-switch" aria-label="Выбрать категорию">
+        {categoryOptions.map((option) => (
           <button
-            className="motion-toggle"
-            aria-label={motion ? "Остановить анимацию" : "Включить анимацию"}
-            aria-pressed={!motion}
-            onClick={() => setMotion(!motion)}
+            key={option.id}
+            aria-label={option.label.toUpperCase()}
+            aria-pressed={category === option.id}
+            onClick={() => setCategory(option.id)}
           >
-            <Icon name={motion ? "pause" : "play"} size={15} />
+            <Icon name={option.icon} size={19} />
+            {option.label}
+          </button>
+        ))}
+      </nav>
+      {loading ? (
+        <div className="orbit-state" role="status">
+          <span className="orbit-loader" />
+          Собираем твою коллекцию…
+        </div>
+      ) : error ? (
+        <div className="orbit-state">
+          <p>Не удалось загрузить коллекцию</p>
+          <button className="text-link" onClick={refresh}>
+            Попробовать снова <Icon name="return" size={16} />
           </button>
         </div>
-        <nav className="showroom-switch" aria-label="Выбрать категорию">
-          {categoryOptions.map((option) => (
-            <button
-              key={option.id}
-              className={category === option.id ? "category-current" : ""}
-              aria-pressed={category === option.id}
-              onClick={() => setCategory(option.id)}
-            >
-              {option.label}
-            </button>
-          ))}
-        </nav>
-        <div className="showroom-editorial">
-          <span className="editorial-index">01 / FOOTWEAR & ESSENTIALS</span>
-          <span className="editorial-watermark" aria-hidden="true">
-            STEP
-          </span>
-          <h2>
-            Создано
-            <br />
-            для
-            <br />
-            <em>движения.</em>
-          </h2>
-          <p>
-            Чистые линии. Выразительная форма.
-            <br />
-            Обувь и одежда на каждый день.
-          </p>
-          <Link className="button" to="/catalog">
-            Весь каталог <Icon name="diagonal" size={19} />
+      ) : collection.length ? (
+        <OrbitCollection
+          key={category}
+          products={collection}
+          motion={motion}
+          reduced={reduced}
+          onPreview={setQuickView}
+          favorites={favorites}
+          onFavorite={toggleFavorite}
+          onToggleMotion={() => setMotion((value) => !value)}
+        />
+      ) : (
+        <div className="orbit-state">
+          <h1>Скоро в коллекции</h1>
+          <p>Вещи этой категории появятся здесь.</p>
+          <Link className="text-link" to="/catalog">
+            Смотреть каталог <Icon name="arrow" size={16} />
           </Link>
         </div>
-        {loading ? (
-          <div className="orbit-state" role="status">
-            <span className="orbit-loader" />
-            Собираем твою коллекцию…
-          </div>
-        ) : error ? (
-          <div className="orbit-state">
-            <p>Не удалось загрузить коллекцию</p>
-            <button className="text-link" onClick={refresh}>
-              Попробовать снова <Icon name="return" size={16} />
-            </button>
-          </div>
-        ) : collection.length ? (
-          <OrbitCollection
-            key={category}
-            products={collection}
-            motion={motion}
-            reduced={reduced}
-            onPreview={setQuickView}
-          />
-        ) : (
-          <div className="orbit-state">
-            <h1>Скоро в коллекции</h1>
-            <p>Вещи этой категории появятся здесь.</p>
-            <Link className="text-link" to="/catalog">
-              Смотреть каталог <Icon name="arrow" size={16} />
-            </Link>
-          </div>
-        )}
-      </div>
+      )}
     </section>
   );
 }
