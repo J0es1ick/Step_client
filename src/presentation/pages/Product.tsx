@@ -109,6 +109,17 @@ export function ProductDetails({
       setCelebration((value) => value + 1);
     }
   };
+  const favoriteButton = (
+    <button
+      type="button"
+      className={`button button-outline save-product ${favorite ? "is-favorite" : ""}`}
+      aria-label={favorite ? "Убрать из избранного" : "Добавить в избранное"}
+      aria-pressed={favorite}
+      onClick={() => toggleFavorite(product.id)}
+    >
+      <Icon name="heart" />
+    </button>
+  );
   return (
     <div className={`product-detail ${quick ? "quick-detail" : ""}`}>
       <div className="product-title-block">
@@ -123,16 +134,7 @@ export function ProductDetails({
             {product.oldPrice && <del>{money(product.oldPrice)}</del>}
           </div>
         </div>
-        <button
-          className={`button button-outline save-product ${favorite ? "is-favorite" : ""}`}
-          aria-label={
-            favorite ? "Убрать из избранного" : "Добавить в избранное"
-          }
-          aria-pressed={favorite}
-          onClick={() => toggleFavorite(product.id)}
-        >
-          <Icon name="heart" />
-        </button>
+        {!quick && favoriteButton}
       </div>
       <ProductGallery product={product} />
       <div className="product-info">
@@ -280,6 +282,7 @@ export function ProductDetails({
               </span>
               <Icon name="arrow" size={19} />
             </button>
+            {quick && favoriteButton}
           </div>
           <div
             className={`cart-feedback ${added ? "is-visible" : ""}`}

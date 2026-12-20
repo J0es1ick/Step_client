@@ -467,6 +467,27 @@
 .quick-detail .purchase-actions {
   grid-template-columns: 1fr;
 }
+.quick-detail .add-row {
+  align-items: center;
+  gap: 12px;
+}
+.quick-detail .add-row .save-product {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  min-height: 48px;
+  color: white;
+  background: #ffffff0d;
+  border: 1px solid #ffffff47;
+}
+.quick-detail .add-row .save-product:is(:hover, :focus-visible, .is-favorite) {
+  border-color: #ff8c70;
+  background: #ff552723;
+  color: #ff967a;
+}
+.quick-detail .add-row .save-product:hover svg {
+  translate: none;
+}
 .quick-detail .purchase-price {
   display: none;
 }
@@ -767,6 +788,15 @@
     position: static;
     display: block;
     padding: 15px;
+  }
+  .quick-detail .add-row {
+    gap: 9px;
+  }
+  .quick-detail .add-row .save-product {
+    width: 46px;
+    height: 46px;
+    min-height: 46px;
+    flex-basis: 46px;
   }
   .quick-detail .cart-feedback.is-visible {
     margin-top: 12px;

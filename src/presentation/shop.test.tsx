@@ -432,3 +432,17 @@ test("a one-size model can be added directly and removing it clears the receipt"
     screen.getByRole("button", { name: "Добавить в корзину" }),
   ).toBeEnabled();
 });
+test("quick view groups favorites with the purchase action and keeps them independent", async () => {
+  render(<ProductDetails product={product} quick />, { wrapper });
+  const button = screen.getByRole("button", { name: "Добавить в избранное" });
+  expect(button.closest(".add-row")).toContainElement(
+    screen.getByRole("button", { name: "Добавить в корзину" }),
+  );
+  fireEvent.click(button);
+  expect(
+    await screen.findByRole("button", { name: "Убрать из избранного" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  fireEvent.click(button);
+  expect(button).toHaveAttribute("aria-pressed", "false");
+});

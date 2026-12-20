@@ -341,11 +341,6 @@
   animation: cart-shine 0.7s ease-out;
   pointer-events: none;
 }
-.add-row .save-product {
-  width: 58px;
-  flex: 0 0 58px;
-  padding: 0;
-}
 .save-product.is-favorite {
   background: var(--accent-soft);
 }
